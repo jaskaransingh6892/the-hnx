@@ -230,7 +230,7 @@ export const products: Product[] = [
     name: "MyInventory",
     category: "Retail & Billing",
     status: "Live",
-    href: "https://myinventory-tbpd.onrender.com/",
+    href: "https://my-inventory-ashen.vercel.app/",
     summary: "Every shelf, every bill, one counter.",
     description:
       "Retail software that carries a sale the whole way — barcode scan, till, return, delivery van and online storefront — so a figure is entered once and still agrees across every outlet.",
