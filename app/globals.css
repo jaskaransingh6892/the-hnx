@@ -1876,41 +1876,6 @@
     background: linear-gradient(100deg, #0f1b3d 0%, #1c2d63 52%, #2d1f5e 100%);
   }
 
-  /* Pinned horizontal track. A plain responsive grid until there is room to
-     read it sideways. */
-  .hnx-htrack {
-    display: flex;
-    flex-direction: column;
-    gap: 3.5rem;
-  }
-  .hnx-htrack__track {
-    display: grid;
-    gap: 1.25rem;
-  }
-  @media (min-width: 640px) {
-    .hnx-htrack__track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (min-width: 1024px) {
-    /* While pinned the wrapper owns the whole viewport, so its content is
-       centred in it rather than stranded against the top. */
-    .hnx-htrack {
-      min-height: 100vh;
-      justify-content: center;
-      padding-block: 2rem;
-    }
-    .hnx-htrack__viewport { overflow: hidden; }
-    .hnx-htrack__track {
-      display: flex;
-      width: max-content;
-      gap: 1.5rem;
-      will-change: transform;
-    }
-    .hnx-htrack__track > * {
-      width: 23rem;
-      flex: none;
-    }
-  }
-
   /* Reading position for long pages. Hidden below lg — on a phone it is
      another thing covering the content it is describing. */
   .chapter-rail {
