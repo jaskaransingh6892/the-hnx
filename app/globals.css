@@ -669,6 +669,287 @@
   .field:focus-within > label { color: var(--color-hnx-cyan); }
 
 
+
+  /* ============================================================
+     SERVICE EXPLORER — the nine services as a rail plus a detail
+     panel. Replaces a pinned horizontal scroll that cost ~3,200px
+     of page to show nine cards that all looked the same.
+     ============================================================ */
+  .svc {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .svc {
+      grid-template-columns: minmax(18rem, 24rem) 1fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+  }
+
+  /* ---- the rail ---- */
+  .svc__rail {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid rgb(69 96 155 / 0.13);
+    background: linear-gradient(170deg, rgb(255 255 255 / 0.98), rgb(248 250 255 / 0.92));
+    padding: 0.5rem;
+    box-shadow: 0 18px 48px -34px rgb(52 75 143 / 0.34);
+  }
+
+  /* One marker that slides, rather than nine backgrounds that fade.
+     It depends on every row being exactly --svc-row tall. */
+  .svc__marker {
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    top: 0.5rem;
+    z-index: 0;
+    height: var(--svc-row);
+    border-radius: 0.85rem;
+    background: linear-gradient(100deg, rgb(34 211 238 / 0.12), rgb(62 99 233 / 0.13) 55%, rgb(120 67 216 / 0.12));
+    box-shadow: inset 0 0 0 1px rgb(62 99 233 / 0.16);
+    transform: translateY(calc(var(--svc-index, 0) * var(--svc-row)));
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (max-width: 1023px) { .svc__marker { display: none; } }
+
+  .svc {
+    --svc-row: 3.5rem;
+  }
+
+  .svc__row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    border-radius: 0.85rem;
+    padding-inline: 0.85rem;
+    min-height: var(--svc-row);
+    transition: color 0.3s ease, background-color 0.3s ease;
+  }
+  .svc__num {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    color: var(--color-mist-400);
+    transition: color 0.3s ease;
+  }
+  .svc__row-icon {
+    height: 1.125rem;
+    width: 1.125rem;
+    flex: none;
+    color: var(--color-mist-300);
+    transition: color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .svc__row-text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+  }
+  .svc__row-title {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--color-mist-100);
+  }
+  .svc__row-tagline {
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--color-mist-400);
+  }
+  @media (min-width: 1024px) { .svc__row-tagline { display: none; } }
+
+  .svc__row-go {
+    margin-left: auto;
+    height: 0.875rem;
+    width: 0.875rem;
+    flex: none;
+    color: var(--color-hnx-blue);
+    opacity: 0;
+    transform: translateX(-0.25rem);
+    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .svc__row[data-active="true"] .svc__num { color: var(--color-hnx-blue); }
+  .svc__row[data-active="true"] .svc__row-icon {
+    color: var(--color-hnx-cyan);
+    transform: scale(1.12);
+  }
+  .svc__row[data-active="true"] .svc__row-go { opacity: 1; transform: translateX(0); }
+
+  /* No marker on narrow screens, so the row carries its own emphasis. */
+  @media (max-width: 1023px) {
+    .svc__row { align-items: flex-start; padding-block: 0.75rem; }
+    .svc__row-icon { margin-top: 0.15rem; }
+    .svc__row:hover { background: rgb(62 99 233 / 0.05); }
+    .svc__row-go { opacity: 1; transform: none; align-self: center; }
+    /* No panel here, so nothing explains a highlighted row — keep the nine
+       looking equal. */
+    .svc__row[data-active="true"] .svc__num { color: var(--color-mist-400); }
+    .svc__row[data-active="true"] .svc__row-icon {
+      color: var(--color-mist-300);
+      transform: none;
+    }
+  }
+
+  /* ---- the detail panel ---- */
+  .svc__panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid rgb(69 96 155 / 0.13);
+    background: linear-gradient(158deg, rgb(255 255 255 / 0.98), rgb(248 250 255 / 0.94));
+    box-shadow: 0 22px 60px -38px rgb(52 75 143 / 0.4);
+    animation: svc-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (max-width: 1023px) { .svc__panel { display: none; } }
+  @keyframes svc-enter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .svc__cover {
+    position: relative;
+    overflow: hidden;
+    padding: 1.75rem 1.9rem 1.6rem;
+    color: #fff;
+  }
+  /* A soft diagonal sheen so the flat gradient reads as a surface. */
+  .svc__cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(118deg, rgb(255 255 255 / 0.22) 0 28%, transparent 46%);
+  }
+  .svc__watermark {
+    position: absolute;
+    right: 1rem;
+    top: -1.4rem;
+    font-family: var(--font-display);
+    font-size: 7rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: rgb(255 255 255 / 0.17);
+    pointer-events: none;
+  }
+  .svc__cover-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    height: 3rem;
+    width: 3rem;
+    place-items: center;
+    border-radius: 0.9rem;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    background: rgb(255 255 255 / 0.18);
+    backdrop-filter: blur(6px);
+  }
+  .svc__cover-title {
+    position: relative;
+    z-index: 1;
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 1rem + 1vw, 1.875rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+  .svc__cover-tagline {
+    position: relative;
+    z-index: 1;
+    margin-top: 0.3rem;
+    font-size: 0.9375rem;
+    color: rgb(255 255 255 / 0.9);
+  }
+
+  .svc__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.6rem 1.9rem 1.9rem;
+  }
+  .svc__desc {
+    max-width: 44rem;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-mist-300);
+  }
+  .svc__label {
+    margin-top: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-mist-400);
+  }
+  .svc__chips {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .svc__chip {
+    border-radius: 999px;
+    border: 1px solid rgb(69 96 155 / 0.14);
+    background: rgb(62 99 233 / 0.04);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+    color: var(--color-mist-200);
+  }
+
+  /* Pinned to the foot of the panel so the CTAs line up with the end of
+     the rail no matter how many capability chips a service has. */
+  .svc__actions {
+    margin-top: auto;
+    padding-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .svc__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 999px;
+    background: linear-gradient(100deg, #2460e8 0%, #5364e9 48%, #8b43cf 100%);
+    background-size: 200% 100%;
+    background-position: 0% 0%;
+    padding: 0.7rem 1.3rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+    box-shadow: 0 12px 30px -16px rgb(62 99 233 / 0.7);
+    transition: background-position 0.6s ease, box-shadow 0.4s ease;
+  }
+  .svc__cta:hover { background-position: 100% 0%; }
+  .svc__cta svg { transition: transform 0.3s ease; }
+  .svc__cta:hover svg { transform: translateX(3px); }
+  .svc__cta--ghost {
+    background: #fff;
+    border: 1px solid var(--color-ink-700);
+    color: var(--color-mist-100);
+    box-shadow: none;
+  }
+  .svc__cta--ghost:hover {
+    border-color: rgb(62 99 233 / 0.35);
+    box-shadow: 0 10px 26px -18px rgb(53 74 128 / 0.45);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .svc__panel { animation: none; }
+    .svc__marker { transition: none; }
+    .svc__row-icon { transition: color 0.3s ease; }
+  }
   /* ============================================================
      LIVE WORK WALL — two lanes of real product screenshots
      drifting across a tilted plane. CSS-only motion: each lane
