@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Clock, Globe2, LayoutDashboard, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
-import { ContactForm } from "@/components/sections/ContactForm";
 import { QuickBrief } from "@/components/sections/QuickBrief";
 import { Reveal } from "@/components/ui/Reveal";
 import { CopyButton } from "@/components/ui/CopyButton";
@@ -24,9 +23,10 @@ const details = [
     href: `https://wa.me/${site.whatsapp}`,
     external: true,
   },
-  { icon: MapPin, label: "Where we work", value: site.location },
   { icon: Clock, label: "Hours", value: site.hours },
 ];
+// `site.location` is not in this row — it sits on the card's footer line,
+// next to the social links.
 
 const startingPoints = [
   {
@@ -127,45 +127,55 @@ export function ContactSection() {
           </Suspense>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-12">
-          <Reveal direction="right" className="flex flex-col gap-6">
-            <div className="glass flex flex-col gap-6 rounded-2xl p-6 sm:p-8">
+        <Reveal direction="up" className="flex flex-col gap-6">
+          <div className="glass edge-glow rounded-2xl p-6 sm:p-8">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <h3 className="font-display text-lg font-semibold text-mist-100">
                 Talk to a person, not a queue
               </h3>
-              <ul className="flex flex-col gap-5">
-                {details.map((detail) => {
-                  const Icon = detail.icon;
-                  return (
-                    <li key={detail.label} className="flex items-start gap-3.5">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-900/10 bg-slate-900/[0.04]">
-                        <Icon className="h-4 w-4 text-hnx-cyan" strokeWidth={1.7} />
-                      </span>
-                      <span className="flex flex-col items-start gap-1">
-                        <span className="eyebrow text-mist-400">{detail.label}</span>
-                        {detail.href ? (
-                          <a
-                            href={detail.href}
-                            {...("external" in detail && detail.external
-                              ? { target: "_blank", rel: "noreferrer noopener" }
-                              : {})}
-                            className="text-[0.9375rem] text-mist-100 transition-colors duration-300 hover:text-hnx-cyan"
-                          >
-                            {detail.value}
-                          </a>
-                        ) : (
-                          <span className="text-[0.9375rem] text-mist-100">{detail.value}</span>
-                        )}
-                        {"copy" in detail && detail.copy ? (
-                          <CopyButton value={detail.value} label="Copy email" className="mt-0.5" />
-                        ) : null}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
+              <p className="max-w-md text-[0.8125rem] leading-relaxed text-mist-300">
+                Every channel below reaches the same small team. Use whichever is easiest.
+              </p>
+            </div>
 
-              <div className="flex flex-wrap gap-2 border-t border-slate-900/[0.08] pt-6">
+            <ul className="mt-7 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+              {details.map((detail) => {
+                const Icon = detail.icon;
+                return (
+                  <li key={detail.label} className="flex items-start gap-3.5">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-900/10 bg-slate-900/[0.04]">
+                      <Icon className="h-4 w-4 text-hnx-cyan" strokeWidth={1.7} />
+                    </span>
+                    <span className="flex min-w-0 flex-col items-start gap-1">
+                      <span className="eyebrow text-mist-400">{detail.label}</span>
+                      {detail.href ? (
+                        <a
+                          href={detail.href}
+                          {...("external" in detail && detail.external
+                            ? { target: "_blank", rel: "noreferrer noopener" }
+                            : {})}
+                          className="text-[0.9375rem] text-mist-100 transition-colors duration-300 hover:text-hnx-cyan"
+                        >
+                          {detail.value}
+                        </a>
+                      ) : (
+                        <span className="text-[0.9375rem] text-mist-100">{detail.value}</span>
+                      )}
+                      {"copy" in detail && detail.copy ? (
+                        <CopyButton value={detail.value} label="Copy email" className="mt-0.5" />
+                      ) : null}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-slate-900/[0.08] pt-6">
+              <span className="flex items-center gap-2.5 text-[0.8125rem] text-mist-300">
+                <MapPin className="h-4 w-4 shrink-0 text-hnx-cyan" strokeWidth={1.7} />
+                {site.location}
+              </span>
+              <div className="flex flex-wrap gap-2">
                 {site.socials.map((social) => (
                   <a
                     key={social.label}
@@ -179,42 +189,27 @@ export function ContactSection() {
                 ))}
               </div>
             </div>
-
-            <WipeList className="flex flex-col gap-3">
-              {assurances.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <li key={item.title} className="flex items-start gap-3">
-                    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-hnx-cyan" strokeWidth={1.7} />
-                    <span>
-                      <span className="block text-[0.8125rem] font-medium text-mist-100">
-                        {item.title}
-                      </span>
-                      <span className="block text-[0.75rem] text-mist-400">{item.description}</span>
-                    </span>
-                  </li>
-                );
-              })}
-            </WipeList>
-          </Reveal>
-
-          <div id="full-brief" className="scroll-mt-28">
-            <Reveal direction="left" delay={0.08}>
-              <div className="mb-5 flex flex-col gap-1.5">
-                <h3 className="font-display text-lg font-semibold text-mist-100">
-                  Or send the longer version
-                </h3>
-                <p className="text-[0.8125rem] leading-relaxed text-mist-300">
-                  The same inbox, with room for a budget range and the full background.
-                </p>
-              </div>
-              {/* useSearchParams needs a boundary so the rest of the page can stay static */}
-              <Suspense fallback={<div className="glass h-[42rem] rounded-2xl" aria-hidden />}>
-                <ContactForm />
-              </Suspense>
-            </Reveal>
           </div>
-        </div>
+
+          <WipeList className="grid gap-4 md:grid-cols-3">
+            {assurances.map((item) => {
+              const Icon = item.icon;
+              return (
+                <li key={item.title} className="flex items-start gap-3">
+                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-hnx-cyan" strokeWidth={1.7} />
+                  <span>
+                    <span className="block text-[0.8125rem] font-medium text-mist-100">
+                      {item.title}
+                    </span>
+                    <span className="block text-[0.75rem] leading-relaxed text-mist-400">
+                      {item.description}
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
+          </WipeList>
+        </Reveal>
 
         <section aria-labelledby="contact-next-steps" className="border-t border-slate-900/[0.08] pt-12">
           <div className="flex flex-col gap-3">

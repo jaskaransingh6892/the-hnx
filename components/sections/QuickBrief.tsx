@@ -10,7 +10,7 @@ import {
 } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Check, ChevronDown, Loader2, Plus, TriangleAlert } from "lucide-react";
-import { projectTypes } from "@/lib/content";
+import { products, projectTypes } from "@/lib/content";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +44,13 @@ const hints: Record<FieldKey, string> = {
   projectType: "Pick the closest one. We can change it later.",
   email: "Where the reply should land.",
   detail: "One or two lines of context. Please keep passwords out of it.",
+};
+
+/** Opening line seeded by the scope planner's `?stage=` shortcut. */
+const stageIntros: Record<string, string> = {
+  planning: "We are planning a new project.",
+  live: "We want to improve something already live.",
+  problem: "We need to solve a specific problem.",
 };
 
 /** The blanks that must be filled, in reading order, for focus-on-error. */
@@ -289,15 +296,32 @@ export function QuickBrief() {
   const detailRef = useRef<HTMLTextAreaElement>(null);
   const submitRef = useRef<HTMLButtonElement>(null);
 
-  // The service cards link here with the project type already chosen.
+  // Product pages and the scope planner link here with context in the URL.
+  // The key also re-seeds when a visitor picks another shortcut while already
+  // on this page.
   const params = useSearchParams();
   const requestedType = params.get("type");
+  const requestedProduct = params.get("product");
+  const requestedStage = params.get("stage");
+  const product = products.find((item) => item.name === requestedProduct)?.name ?? null;
+  const starter = [
+    ...(product ? [`I would like to talk about ${product}.`] : []),
+    ...(requestedStage && stageIntros[requestedStage] ? [stageIntros[requestedStage]] : []),
+  ].join(" ");
+
+  const seedKey = `${requestedType ?? ""}|${product ?? ""}|${requestedStage ?? ""}`;
   const [lastSeed, setLastSeed] = useState<string | null>(null);
-  if (requestedType !== lastSeed) {
-    setLastSeed(requestedType);
-    if (requestedType && (projectTypes as readonly string[]).includes(requestedType)) {
-      setValues((current) => ({ ...current, projectType: requestedType }));
-    }
+  if (seedKey !== lastSeed) {
+    setLastSeed(seedKey);
+    setValues((current) => ({
+      ...current,
+      projectType:
+        requestedType && (projectTypes as readonly string[]).includes(requestedType)
+          ? requestedType
+          : current.projectType,
+      detail: starter || current.detail,
+    }));
+    if (starter) setDetailOpen(true);
   }
 
   const filled = required.filter((key) => {
@@ -575,8 +599,8 @@ export function QuickBrief() {
               WhatsApp us
             </a>{" "}
             ·{" "}
-            <a className="qb-link" href="#full-brief">
-              use the detailed form
+            <a className="qb-link" href={`mailto:${site.salesEmail}`}>
+              email us instead
             </a>
           </span>
         </div>
