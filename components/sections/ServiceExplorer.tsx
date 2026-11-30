@@ -75,12 +75,17 @@ export function ServiceExplorer() {
       {/* Keyed so switching service replays the panel's entry animation. */}
       <div className="svc__panel" key={service.slug}>
         <div className={cn("svc__cover", `bg-gradient-to-br ${service.accent}`)}>
-          <span className="svc__watermark" aria-hidden>
-            {String(active + 1).padStart(2, "0")}
-          </span>
-          <span className="svc__cover-icon" aria-hidden>
-            <Icon className="h-7 w-7" strokeWidth={1.6} />
-          </span>
+          <span className="svc__facets" aria-hidden />
+          <div className="svc__cover-top">
+            <span className="svc__cover-icon" aria-hidden>
+              <Icon className="h-7 w-7" strokeWidth={1.6} />
+            </span>
+            <span className="svc__cover-index" aria-hidden>
+              Service
+              <strong>{String(active + 1).padStart(2, "0")}</strong>
+              <i>/ {String(services.length).padStart(2, "0")}</i>
+            </span>
+          </div>
           <h3 className="svc__cover-title">{service.title}</h3>
           <p className="svc__cover-tagline">{service.tagline}</p>
         </div>
