@@ -668,6 +668,415 @@
   .field:focus-within .field__bar { transform: scaleX(1); }
   .field:focus-within > label { color: var(--color-hnx-cyan); }
 
+
+  /* ============================================================
+     LIVE WORK WALL — two lanes of real product screenshots
+     drifting across a tilted plane. CSS-only motion: each lane
+     translates by exactly -50% of its own width and the tiles are
+     rendered twice, so the loop never seams.
+     ============================================================ */
+  .lw {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-block: 4.5rem 5rem;
+    background:
+      radial-gradient(60rem 28rem at 50% -8%, rgb(120 67 216 / 0.07), transparent 70%),
+      linear-gradient(180deg, #f7f9ff 0%, #eef3ff 46%, #f7f9ff 100%);
+  }
+  @media (min-width: 1024px) { .lw { padding-block: 6rem 6.5rem; gap: 3rem; } }
+
+  .lw__field {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+      linear-gradient(132deg, transparent 0 51.8%, rgb(72 105 165 / 0.10) 52%, transparent 52.2% 100%),
+      linear-gradient(132deg, transparent 0 77.8%, rgb(8 127 156 / 0.08) 78%, transparent 78.2% 100%);
+  }
+
+  .lw__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid rgb(10 155 107 / 0.3);
+    background: rgb(10 155 107 / 0.08);
+    padding: 0.4rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #07704e;
+  }
+  .lw__dot {
+    height: 0.4rem;
+    width: 0.4rem;
+    border-radius: 999px;
+    background: var(--color-hnx-live);
+    animation: lw-ping 2.4s ease-out infinite;
+  }
+  @keyframes lw-ping {
+    0% { box-shadow: 0 0 0 0 rgb(10 155 107 / 0.5); }
+    70%, 100% { box-shadow: 0 0 0 0.5rem rgb(10 155 107 / 0); }
+  }
+
+  .lw__title {
+    margin-top: 1.1rem;
+    font-size: clamp(1.875rem, 1.2rem + 2.8vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+  .lw__sub {
+    margin-top: 0.9rem;
+    max-width: 36rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-mist-300);
+  }
+
+  /* ---- the tilted plane ---- */
+  /* The tilt is a plain 2D rotation on purpose. A perspective/preserve-3d
+     version looks marginally richer but Chrome hit-tests it against the
+     unprojected boxes, which leaves whole lanes unclickable. */
+  .lw__stage {
+    position: relative;
+    z-index: 1;
+    padding-block: 0.5rem 3.5rem;
+  }
+  .lw__plane {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    transform: rotate(-5.5deg) scale(1.1);
+  }
+
+  /* Depth: the far lane sits back, smaller and quieter; the near lane
+     is full size and moves faster. Parallax, not just rotation. */
+  .lw-lane { will-change: transform; }
+  /* Depth comes from translateZ alone. Do NOT put opacity or filter on a
+     lane: either one flattens its 3D context, and hit testing then stops
+     matching where the tiles are drawn — the whole lane goes unclickable.
+     The dimming lives on the tile faces instead. */
+  .lw-lane--far { transform: scale(0.84); }
+  .lw-lane--far .lw-tile { --lw-dim: 0.8; }
+  .lw-lane--near { transform: none; }
+
+  .lw-row {
+    display: flex;
+    width: max-content;
+    animation: lw-drift var(--lw-duration, 72s) linear infinite;
+    will-change: transform;
+  }
+  .lw-row--reverse { animation-direction: reverse; }
+  @keyframes lw-drift {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  .lw-group {
+    display: flex;
+    align-items: center;
+  }
+  /* Margin rather than gap: the -50% loop only lands exactly when every
+     item contributes the same width, the duplicated set included. */
+  .lw-tile { margin-right: 1.25rem; }
+
+  .lw__stage:hover .lw-row,
+  .lw__stage:focus-within .lw-row,
+  .lw__stage:active .lw-row { animation-play-state: paused; }
+
+  /* ---- a tile ---- */
+  .lw-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    flex: none;
+    border-radius: 1rem;
+    transition:
+      transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.45s ease;
+    outline: none;
+  }
+  .lw-tile--browser { width: 22rem; }
+  .lw-tile--phone { width: 10rem; }
+  .lw-tile--fact { width: 15.5rem; }
+
+  /* Lift out of the plane: the counter-rotation cancels the wall's tilt,
+     so the hovered tile turns square to the reader. */
+  /* The counter-rotation cancels the wall tilt, so the tile turns square to
+     the reader as it grows. */
+  .lw-tile:hover,
+  .lw-tile:focus-visible {
+    transform: rotate(5.5deg) scale(1.07);
+    z-index: 5;
+  }
+  .lw-tile:focus-visible .lw-browser,
+  .lw-tile:focus-visible .lw-phone,
+  .lw-tile:focus-visible .lw-fact {
+    outline: 2px solid var(--color-hnx-cyan);
+    outline-offset: 3px;
+  }
+
+  .lw-browser,
+  .lw-phone,
+  .lw-fact {
+    overflow: hidden;
+    opacity: var(--lw-dim, 1);
+    background: #fff;
+    box-shadow:
+      0 26px 50px -30px rgb(28 46 94 / 0.55),
+      0 4px 14px -8px rgb(28 46 94 / 0.22);
+    transition: box-shadow 0.5s ease, opacity 0.45s ease;
+  }
+  .lw-tile:hover .lw-browser,
+  .lw-tile:hover .lw-phone,
+  .lw-tile:hover .lw-fact,
+  .lw-tile:focus-visible .lw-browser,
+  .lw-tile:focus-visible .lw-phone,
+  .lw-tile:focus-visible .lw-fact {
+    opacity: 1;
+    box-shadow:
+      0 44px 80px -36px rgb(28 46 94 / 0.6),
+      0 10px 26px -12px rgb(28 46 94 / 0.3);
+  }
+
+  /* Browser chrome drawn in the DOM, not baked into the screenshot, so the
+     address bar stays crisp at any pixel density. */
+  .lw-browser {
+    display: block;
+    border-radius: 0.85rem;
+    border: 1px solid rgb(69 96 155 / 0.16);
+  }
+  .lw-browser__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-bottom: 1px solid rgb(69 96 155 / 0.1);
+    background: linear-gradient(180deg, #fbfcff, #f1f5fd);
+    padding: 0.45rem 0.7rem;
+  }
+  .lw-browser__dots { display: flex; gap: 0.25rem; }
+  .lw-browser__dots i {
+    height: 0.4rem;
+    width: 0.4rem;
+    border-radius: 999px;
+    background: rgb(118 138 180 / 0.45);
+  }
+  .lw-browser__dots i:first-child { background: #f0837b; }
+  .lw-browser__dots i:nth-child(2) { background: #f3c26b; }
+  .lw-browser__dots i:last-child { background: #7fcf94; }
+  .lw-browser__url {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #fff;
+    padding: 0.2rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.02em;
+    color: var(--color-mist-400);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lw-browser__shot {
+    display: block;
+    aspect-ratio: 1280 / 800;
+    overflow: hidden;
+  }
+
+  .lw-phone {
+    position: relative;
+    display: block;
+    aspect-ratio: 390 / 620;
+    border-radius: 1.35rem;
+    border: 3px solid #141a2e;
+    background: #141a2e;
+  }
+  .lw-phone__notch {
+    position: absolute;
+    left: 50%;
+    top: 0.3rem;
+    z-index: 2;
+    height: 0.4rem;
+    width: 3rem;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #141a2e;
+  }
+
+  .lw-shot {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  /* Fact tiles carry verifiable product facts — never invented metrics. */
+  .lw-fact {
+    display: flex;
+    aspect-ratio: 4 / 3;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    border-radius: 0.95rem;
+    padding: 1.15rem;
+    color: #fff;
+  }
+  .lw-fact__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .lw-fact__value {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+  .lw-fact__note {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    opacity: 0.9;
+  }
+  .lw-fact__go {
+    position: absolute;
+    right: 0.9rem;
+    top: 0.9rem;
+    display: grid;
+    height: 1.75rem;
+    width: 1.75rem;
+    place-items: center;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.2);
+  }
+
+  .lw-cap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding-inline: 0.15rem;
+    font-size: 0.75rem;
+  }
+  .lw-cap__dot {
+    height: 0.35rem;
+    width: 0.35rem;
+    flex: none;
+    translate: 0 -0.1rem;
+    border-radius: 999px;
+    background: var(--color-hnx-live);
+  }
+  .lw-cap__name { font-weight: 600; color: var(--color-mist-100); }
+  .lw-cap__meta {
+    overflow: hidden;
+    color: var(--color-mist-400);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lw-lift {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    background: rgb(17 28 56 / 0.92);
+    padding: 0.45rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+    opacity: 0;
+    transform: translate(-50%, 0.4rem) scale(0.96);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+  }
+  .lw-tile:hover .lw-lift,
+  .lw-tile:focus-visible .lw-lift {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  .lw__curtain {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 4;
+    width: 10%;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  /* While someone is tabbing through, a focused edge tile must not be
+     half-swallowed by the fade. */
+  .lw__stage:focus-within .lw__curtain { opacity: 0.3; }
+  .lw__curtain--left {
+    left: 0;
+    background: linear-gradient(90deg, #f3f6ff 15%, transparent);
+  }
+  .lw__curtain--right {
+    right: 0;
+    background: linear-gradient(270deg, #f3f6ff 15%, transparent);
+  }
+
+  .lw__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-hnx-blue);
+    transition: color 0.3s ease;
+  }
+  .lw__link:hover { color: var(--color-hnx-cyan); }
+  .lw__note { font-size: 0.8125rem; color: var(--color-mist-400); }
+
+  /* A tilted plane is wrong on a phone: flatten it, shrink the tiles and
+     let the lanes drift gently instead. */
+  @media (max-width: 767px) {
+    .lw__plane {
+      transform: rotate(-3deg) scale(1.06);
+      gap: 1.25rem;
+    }
+    .lw-lane--far { transform: scale(0.88); }
+    .lw-tile--browser { width: 13rem; }
+    .lw-tile--phone { width: 6.25rem; }
+    .lw-tile--fact { width: 10rem; }
+    .lw-cap__meta { display: none; }
+    .lw-tile { margin-right: 0.85rem; }
+    .lw-fact__value { font-size: 1.125rem; }
+    .lw-fact__note { font-size: 0.6875rem; }
+    .lw__note { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lw-row { animation: none; }
+    .lw__plane { transform: none; }
+    .lw-lane--far { transform: none; }
+    .lw-lane--far .lw-tile { --lw-dim: 1; }
+    .lw__stage { padding-inline: 1.25rem; }
+    /* Without the drift there is no reason to keep the duplicate set, and a
+       wrapping grid reads better than a row that runs off the page. */
+    .lw-row { flex-wrap: wrap; width: auto; justify-content: center; }
+    .lw-group:last-child { display: none; }
+    .lw-group { flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
+    .lw-tile { margin-right: 0; }
+    .lw-tile:hover, .lw-tile:focus-visible { transform: none; }
+    .lw__curtain { display: none; }
+  }
   /* ============================================================
      QUICK BRIEF — the fill-in-the-blanks enquiry sentence.
      A deep panel on a light page: the one place on the site that

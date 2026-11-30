@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
+import { LiveWorkWall } from "@/components/sections/LiveWorkWall";
 import { TrustIntro } from "@/components/sections/TrustIntro";
 import { CapabilityTicker } from "@/components/sections/CapabilityTicker";
 import { ServicesSection } from "@/components/sections/ServicesSection";
@@ -15,6 +16,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <LiveWorkWall />
       <TrustIntro />
       <CapabilityTicker />
       <ServicesSection />
