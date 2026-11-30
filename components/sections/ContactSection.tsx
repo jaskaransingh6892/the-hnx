@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Clock, Globe2, LayoutDashboard, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { QuickBrief } from "@/components/sections/QuickBrief";
 import { Reveal } from "@/components/ui/Reveal";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { WipeList } from "@/components/motion/WipeList";
@@ -119,6 +120,13 @@ export function ContactSection() {
           </p>
         </div>
 
+        <div id="project-enquiry" className="scroll-mt-28">
+          {/* useSearchParams needs a boundary so the rest of the page can stay static */}
+          <Suspense fallback={<div className="h-[30rem] rounded-[1.75rem] bg-ink-800/60" aria-hidden />}>
+            <QuickBrief />
+          </Suspense>
+        </div>
+
         <div className="grid gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-12">
           <Reveal direction="right" className="flex flex-col gap-6">
             <div className="glass flex flex-col gap-6 rounded-2xl p-6 sm:p-8">
@@ -190,8 +198,16 @@ export function ContactSection() {
             </WipeList>
           </Reveal>
 
-          <div id="project-enquiry" className="scroll-mt-28">
+          <div id="full-brief" className="scroll-mt-28">
             <Reveal direction="left" delay={0.08}>
+              <div className="mb-5 flex flex-col gap-1.5">
+                <h3 className="font-display text-lg font-semibold text-mist-100">
+                  Or send the longer version
+                </h3>
+                <p className="text-[0.8125rem] leading-relaxed text-mist-300">
+                  The same inbox, with room for a budget range and the full background.
+                </p>
+              </div>
               {/* useSearchParams needs a boundary so the rest of the page can stay static */}
               <Suspense fallback={<div className="glass h-[42rem] rounded-2xl" aria-hidden />}>
                 <ContactForm />
