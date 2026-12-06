@@ -96,7 +96,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${site.email}`}
-                  className="inline-flex items-center gap-2.5 transition-colors duration-300 hover:text-hnx-cyan"
+                  className="inline-flex items-center gap-2.5 transition-[color,transform] duration-300 hover:translate-x-0.5 hover:text-hnx-cyan"
                 >
                   <Mail className="h-4 w-4 text-mist-400" strokeWidth={1.6} />
                   {site.email}
@@ -105,7 +105,7 @@ export function Footer() {
               <li>
                 <a
                   href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}
-                  className="inline-flex items-center gap-2.5 transition-colors duration-300 hover:text-hnx-cyan"
+                  className="inline-flex items-center gap-2.5 transition-[color,transform] duration-300 hover:translate-x-0.5 hover:text-hnx-cyan"
                 >
                   <Phone className="h-4 w-4 text-mist-400" strokeWidth={1.6} />
                   {site.phone}
@@ -116,7 +116,7 @@ export function Footer() {
                   href={`https://wa.me/${site.whatsapp}`}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-2.5 transition-colors duration-300 hover:text-hnx-cyan"
+                  className="inline-flex items-center gap-2.5 transition-[color,transform] duration-300 hover:translate-x-0.5 hover:text-hnx-cyan"
                 >
                   <MessageCircle className="h-4 w-4 text-mist-400" strokeWidth={1.6} />
                   WhatsApp
