@@ -10,6 +10,7 @@ import {
   Cpu,
   Database,
   Fingerprint,
+  FlaskConical,
   Gauge,
   GitBranch,
   Globe,
@@ -237,6 +238,24 @@ export const products: Product[] = [
     icon: Store,
     accent: "from-orange-400 to-rose-600",
     highlights: ["GST-ready billing", "Barcode at the till", "Multi-store stock", "Online storefront"],
+  },
+  {
+    slug: "concreteiq",
+    name: "ConcreteIQ",
+    category: "Concrete Plant QC",
+    status: "Live",
+    href: "https://www.concreteiq.site/",
+    summary: "Every cube. Every test. On schedule.",
+    description:
+      "Cube testing for ready-mix plants: casting a sample raises its 7, 14 and 28-day tests, strength and pass/fail are computed when the loads are saved, and the numbered report reaches the customer on WhatsApp or email — with mix designs, raw material stock and batch consumption in the same system.",
+    icon: FlaskConical,
+    accent: "from-zinc-400 to-slate-700",
+    highlights: [
+      "7/14/28-day tests auto-scheduled",
+      "Pass or fail computed, not typed",
+      "Numbered reports with revisions",
+      "Mix designs and raw-material stock",
+    ],
   },
   {
     slug: "educationcloud",
