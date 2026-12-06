@@ -20,7 +20,7 @@ export default function HomePage() {
       <TrustIntro />
       <CapabilityTicker />
       <ServicesSection />
-      <ProductsSection limit={3} />
+      <ProductsSection limit={4} />
       <WhySection />
       <ProcessSection />
       <TechSection />

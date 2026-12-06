@@ -5,6 +5,7 @@ const dot: Record<ProductStatus, string> = {
   Live: "bg-emerald-400 shadow-[0_0_10px_2px_rgba(52,211,153,0.7)]",
   "In Development": "bg-sky-400 shadow-[0_0_10px_2px_rgba(56,189,248,0.6)]",
   "Coming Soon": "bg-amber-400 shadow-[0_0_10px_2px_rgba(251,191,36,0.55)]",
+  "Under Maintenance": "bg-slate-400 shadow-[0_0_10px_2px_rgba(148,163,184,0.55)]",
 };
 
 export function StatusBadge({

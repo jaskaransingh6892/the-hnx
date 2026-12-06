@@ -6,11 +6,16 @@ export function cn(...values: ClassValue[]): string {
 }
 
 /**
- * Column classes for a product grid. Below three items a three-column track
- * leaves an empty cell, so the grid narrows and centres instead.
+ * Column classes for a product grid, chosen so the last row is never left
+ * with a single stranded card.
+ *
+ * Below three items a three-column track leaves an empty cell, so the grid
+ * narrows and centres instead. At exactly four it stays two-up until there is
+ * room for all four side by side — a three-column track would strand the
+ * fourth on its own row.
  */
 export function productGridColumns(count: number) {
-  return count >= 3
-    ? "md:grid-cols-2 lg:grid-cols-3"
-    : "mx-auto w-full max-w-4xl md:grid-cols-2";
+  if (count < 3) return "mx-auto w-full max-w-4xl md:grid-cols-2";
+  if (count === 4) return "md:grid-cols-2 xl:grid-cols-4";
+  return "md:grid-cols-2 lg:grid-cols-3";
 }

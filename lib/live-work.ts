@@ -48,6 +48,7 @@ export type WorkTile =
 
 const NABZ = "https://nabz.co.in/";
 const MYINVENTORY = "https://my-inventory-ashen.vercel.app/";
+const CONCRETEIQ = "https://www.concreteiq.site/";
 
 /** Far lane — drifts left, sits further back. */
 export const workRowFar: WorkTile[] = [
@@ -81,6 +82,25 @@ export const workRowFar: WorkTile[] = [
   },
   {
     kind: "browser",
+    id: "concreteiq-home",
+    domain: "www.concreteiq.site",
+    href: CONCRETEIQ,
+    src: "/work/concreteiq-d1.jpg",
+    alt: "The ConcreteIQ home page: every cube, every test, on schedule, over a rendered concrete cube",
+    product: "ConcreteIQ",
+    meta: "Concrete plant QC",
+  },
+  {
+    kind: "phone",
+    id: "concreteiq-phone-hero",
+    href: CONCRETEIQ,
+    src: "/work/concreteiq-m1.jpg",
+    alt: "ConcreteIQ on a phone: the home screen, with sign-in and the Android app download",
+    product: "ConcreteIQ",
+    meta: "Home screen",
+  },
+  {
+    kind: "browser",
     id: "myinventory-home",
     domain: "my-inventory-ashen.vercel.app",
     href: MYINVENTORY,
@@ -107,6 +127,15 @@ export const workRowFar: WorkTile[] = [
     alt: "Nabz: the dashboard and prescription screens shown side by side",
     product: "Nabz",
     meta: "Inside the product",
+  },
+  {
+    kind: "fact",
+    id: "fact-schedule",
+    href: CONCRETEIQ,
+    value: "7 / 14 / 28-day tests",
+    label: "ConcreteIQ",
+    note: "Raised when the cube is cast, not when someone remembers.",
+    accent: "from-zinc-400 to-slate-700",
   },
 ];
 
@@ -141,6 +170,25 @@ export const workRowNear: WorkTile[] = [
     accent: "from-orange-400 to-rose-600",
   },
   {
+    kind: "browser",
+    id: "concreteiq-inventory",
+    domain: "www.concreteiq.site",
+    href: CONCRETEIQ,
+    src: "/work/concreteiq-d3.jpg",
+    alt: "ConcreteIQ: a production entry deducting cement, sand, crush, water and admixture against a mix design",
+    product: "ConcreteIQ",
+    meta: "Production & inventory",
+  },
+  {
+    kind: "phone",
+    id: "concreteiq-phone-problem",
+    href: CONCRETEIQ,
+    src: "/work/concreteiq-m2.jpg",
+    alt: "ConcreteIQ on a phone: three dates per cube, and what gets missed when they are tracked by hand",
+    product: "ConcreteIQ",
+    meta: "Why plants miss tests",
+  },
+  {
     kind: "phone",
     id: "nabz-phone-home",
     href: NABZ,
@@ -158,6 +206,16 @@ export const workRowNear: WorkTile[] = [
     alt: "Nabz: the four everyday problems a small clinic loses money on",
     product: "Nabz",
     meta: "What doctors tell us",
+  },
+  {
+    kind: "browser",
+    id: "concreteiq-problem",
+    domain: "www.concreteiq.site",
+    href: CONCRETEIQ,
+    src: "/work/concreteiq-d2.jpg",
+    alt: "ConcreteIQ: the six manual steps between casting a cube and the customer getting the report",
+    product: "ConcreteIQ",
+    meta: "What the plant does by hand",
   },
   {
     kind: "fact",

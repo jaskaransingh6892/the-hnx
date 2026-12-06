@@ -225,6 +225,115 @@ export const caseStudies: Record<string, CaseStudy> = {
     results: [],
   },
 
+  concreteiq: {
+    metaTitle: "ConcreteIQ — Concrete Cube Testing Software Case Study",
+    metaDescription:
+      "How we built ConcreteIQ: 7, 14 and 28-day cube tests raised from the casting date, strength and pass/fail derived on submit, numbered reports delivered on WhatsApp with read receipts.",
+    h1: "ConcreteIQ",
+    standfirst:
+      "Quality control for ready-mix concrete plants, built so one entry carries the rest — cast a cube and its three tests, its strength calculations, its numbered report and its delivery to the customer all follow from that.",
+    problem: [
+      "Cube testing is simple arithmetic repeated hundreds of times. Count seven days from the casting date, then fourteen, then twenty-eight. Divide load by area, three specimens at a time. Compare the average against the specified strength. None of it is hard, and all of it is done by hand, between pours, by someone who also has a plant to run.",
+      "So the failures are never interesting ones. A cube is cast on a Friday and nobody notices the 7-day test fell on a holiday. A load is divided on a phone calculator and a digit lands in the wrong column. A report goes out, a correction follows, and now two PDFs with the same number exist in two different WhatsApp threads. Somebody asks whether the customer actually received the report and there is no answer except to ask them.",
+      "A ready-mix plant does not lose an argument over the concrete. It loses it over the record of the concrete. ConcreteIQ exists so that the record is a by-product of the work rather than a second job on top of it.",
+    ],
+    decisions: [
+      {
+        title: "The schedule is a consequence of casting, not a task",
+        body: "Recording a sample — project, plant, grade, casting date — creates its 7, 14 and 28-day tests in the same statement. Nothing is scheduled by a person, so nothing depends on a person remembering, and a duplicate set is not something the system can produce.",
+      },
+      {
+        title: "Strength is derived, never typed",
+        body: "Three specimen loads go in; strength, average and PASS or FAIL come back out when the test is submitted. A calculator in the loop is a transcription error waiting for an audit to find it, so the calculator was taken out of the loop.",
+      },
+      {
+        title: "Overdue is computed, not stored",
+        body: "Today's, upcoming and overdue are worked out from the scheduled date in the plant's own timezone every time the screen is drawn. A stored status is a status that goes stale the moment a job fails to run; a derived one cannot.",
+      },
+      {
+        title: "A submitted test is frozen",
+        body: "Once the loads are in, the test does not change — no edits, no silent corrections. A correction is a new revision of the report, -R1, with a reason attached, and the version already sent stays exactly as it was sent. That is the difference between a quality record and a document.",
+      },
+      {
+        title: "No PDF is ever stored",
+        body: "The report number comes from a yearly counter, and a snapshot of customer, project, plant, sample and results is frozen with it. The one-page A4 PDF is rendered from that snapshot on every request. Nothing can drift between the record and the file, because the file does not exist between requests.",
+      },
+      {
+        title: "Delivery status comes back; it is not assumed",
+        body: "The report goes out on WhatsApp from the plant's own business number, on an approved template with the PDF as the document header, or by email with the same attachment. Meta's webhook moves each message through queued, sending, sent, delivered and read, and never backwards. 'Did they get it' is a column, not a phone call.",
+      },
+      {
+        title: "Production is all or nothing",
+        body: "A production entry takes the project's grade, its active mix design and the cubic metres produced, then writes every material consumption in one row-locked transaction. If a single material is short, nothing is deducted — a half-applied batch is worse than a rejected one.",
+      },
+    ],
+    built: [
+      {
+        area: "The cube",
+        items: [
+          "Sample recorded once: project, plant, grade, casting date",
+          "7, 14 and 28-day tests created in the same statement",
+          "Today's, upcoming and overdue buckets on one screen",
+          "A reminder the morning before a test is due",
+        ],
+      },
+      {
+        area: "Results",
+        items: [
+          "Three specimen loads per test, entered as measured",
+          "Strength, average and PASS / FAIL derived on submit",
+          "Average checked against the specified strength for that age",
+          "Submitted tests frozen against later editing",
+        ],
+      },
+      {
+        area: "Reports",
+        items: [
+          "Numbered from a yearly counter, one sequence per plant",
+          "A frozen snapshot of the record behind every number",
+          "One-page A4 PDF rendered on demand, never stored",
+          "Corrections as -R1, -R2, each with a stated reason",
+        ],
+      },
+      {
+        area: "Delivery",
+        items: [
+          "WhatsApp from the plant's own business number, approved template",
+          "Email carrying the same PDF to the same recipients",
+          "Queued, sent, delivered and read written back by webhook",
+          "Recipients held against the project, not retyped per send",
+        ],
+      },
+      {
+        area: "Production & inventory",
+        items: [
+          "One active mix design per grade, locked once it has been used",
+          "Production deducts every material in a single transaction",
+          "Opening, received, consumed and closing stock per material, per day",
+          "Low stock flagged against its alert level on the dashboard",
+        ],
+      },
+      {
+        area: "Access",
+        items: [
+          "Owner, quality control inspector, supervisor and production in-charge roles",
+          "Every row scoped to one plant and enforced by the database",
+          "Android app for the people who are not at a desk",
+          "Windows desktop build for the plant office",
+        ],
+      },
+    ],
+    stack: [
+      "Next.js",
+      "Relational database",
+      "WhatsApp Cloud API",
+      "Email delivery",
+      "Android app",
+      "Windows desktop",
+    ],
+    results: [],
+  },
+
   educationcloud: {
     metaTitle: "EducationCloud — School Management Software Case Study",
     metaDescription:

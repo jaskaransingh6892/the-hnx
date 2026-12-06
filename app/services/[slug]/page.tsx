@@ -28,6 +28,7 @@ function find(slug: string) {
 const relatedProductSlugs: Record<string, string[]> = {
   "web-development": ["myinventory", "educationcloud"],
   "erp-business-systems": ["myinventory", "educationcloud", "nabz"],
+  "custom-software": ["concreteiq", "nabz"],
   "ai-automation": ["educationcloud"],
   "cloud-api": ["educationcloud"],
   "ui-ux-design": ["nabz", "myinventory"],

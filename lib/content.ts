@@ -196,7 +196,13 @@ export const serviceCatalogue: { name: string; group: string }[] = services.flat
    First-party product catalogue. Add an entry here to show a product on
    the homepage, the products page, and in the footer.
 ------------------------------------------------------------------ */
-export type ProductStatus = "Live" | "In Development" | "Coming Soon";
+export type ProductStatus =
+  | "Live"
+  | "In Development"
+  | "Coming Soon"
+  /** Shipped, but its hosting is down. Say so rather than letting a visitor
+      find out by clicking through to an error. */
+  | "Under Maintenance";
 
 export type Product = {
   slug: string;
@@ -261,7 +267,7 @@ export const products: Product[] = [
     slug: "educationcloud",
     name: "EducationCloud",
     category: "School Management",
-    status: "Live",
+    status: "Under Maintenance",
     href: "https://educationcloud.co.in/",
     summary: "Run the whole school from one portal.",
     description:
@@ -276,6 +282,7 @@ export const productStatusStyles: Record<ProductStatus, string> = {
   Live: "border-emerald-200 bg-emerald-50 text-emerald-800",
   "In Development": "border-sky-200 bg-sky-50 text-sky-800",
   "Coming Soon": "border-amber-200 bg-amber-50 text-amber-800",
+  "Under Maintenance": "border-slate-200 bg-slate-100 text-slate-700",
 };
 
 /* ------------------------------------------------------------------
