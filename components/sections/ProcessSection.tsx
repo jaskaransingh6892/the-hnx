@@ -28,20 +28,15 @@ export function ProcessSection() {
         },
       );
 
-      // Each step owns its trigger. Driving them all from the section's top
-      // meant the lower steps finished animating while still far below the
-      // fold, so by the time you scrolled down there was nothing left to see.
-      const steps = gsap.utils.toArray<HTMLElement>("[data-process='step']");
-      for (const step of steps) {
-        gsap.from(step, {
-          opacity: 0,
-          y: 30,
-          duration: 0.7,
-          ease: "expo.out",
-          clearProps: "opacity,transform",
-          scrollTrigger: { trigger: step, start: "top 88%", once: true },
-        });
-      }
+      gsap.from("[data-process='step']", {
+        opacity: 0,
+        y: 30,
+        duration: 0.7,
+        stagger: 0.05,
+        ease: "expo.out",
+        clearProps: "opacity,transform",
+        scrollTrigger: { trigger: root, start: "top 80%", once: true },
+      });
     }, root);
 
     return () => context.revert();
