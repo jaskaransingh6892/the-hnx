@@ -94,8 +94,11 @@ export function TestimonialsSection() {
 
           <div className="flex flex-col gap-6">
             <Stagger className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
-              {testimonials.map((item) => (
-                <StaggerItem key={item.name} className="h-full">
+              {testimonials.map((item, index) => (
+                <StaggerItem
+                  key={item.name}
+                  className={cn("h-full", index === testimonials.length - 1 && "lg:col-span-2")}
+                >
                   <article
                     className={cn(
                       "glass edge-glow group relative overflow-hidden rounded-2xl p-6 sm:p-8",

@@ -49,7 +49,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[0.8125rem] text-mist-300 transition-colors duration-300 hover:text-hnx-cyan"
+                    className="inline-block text-[0.8125rem] text-mist-300 transition-[color,transform] duration-300 hover:translate-x-0.5 hover:text-hnx-cyan"
                   >
                     {item.label}
                   </Link>
@@ -58,7 +58,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/guides"
-                  className="text-[0.8125rem] text-mist-300 transition-colors duration-300 hover:text-hnx-cyan"
+                  className="inline-block text-[0.8125rem] text-mist-300 transition-[color,transform] duration-300 hover:translate-x-0.5 hover:text-hnx-cyan"
                 >
                   Guides
                 </Link>
@@ -66,7 +66,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/blog"
-                  className="text-[0.8125rem] text-mist-300 transition-colors duration-300 hover:text-hnx-cyan"
+                  className="inline-block text-[0.8125rem] text-mist-300 transition-[color,transform] duration-300 hover:translate-x-0.5 hover:text-hnx-cyan"
                 >
                   Journal
                 </Link>
@@ -81,7 +81,7 @@ export function Footer() {
                 <li key={service.slug}>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="text-[0.8125rem] text-mist-300 transition-colors duration-300 hover:text-hnx-cyan"
+                    className="inline-block text-[0.8125rem] text-mist-300 transition-[color,transform] duration-300 hover:translate-x-0.5 hover:text-hnx-cyan"
                   >
                     {service.title}
                   </Link>
