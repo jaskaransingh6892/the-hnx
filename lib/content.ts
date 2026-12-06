@@ -369,33 +369,164 @@ export const processSteps: ProcessStep[] = [
 
 /* ------------------------------------------------------------------
    TECHNOLOGY ECOSYSTEM
-   `ring` places the badge on the orbit visual (0 = inner, 1 = outer).
+   `ring` places the node on the orbit visual (0 = inner, 2 = outer).
+   Categories are the ones the stack actually contains — nothing here is
+   aspirational, and nothing is listed that we do not run in production.
 ------------------------------------------------------------------ */
-export const techCategories = ["Frontend", "Backend", "Cloud", "Data", "AI"] as const;
+export const techCategories = [
+  "Frontend",
+  "Backend",
+  "Database",
+  "Cloud",
+  "DevOps",
+  "AI",
+] as const;
 export type TechCategory = (typeof techCategories)[number];
+
+/** Accent per category, drawn from the brand palette. Drives the node ring,
+    the connection line and the hover card for every technology in it. */
+export const techCategoryAccents: Record<TechCategory, string> = {
+  Frontend: "#087f9c",
+  Backend: "#3e63e9",
+  Database: "#0a9b6b",
+  Cloud: "#2a7fd4",
+  DevOps: "#b86c08",
+  AI: "#7843d8",
+};
 
 export type Tech = {
   name: string;
   category: TechCategory;
   icon: LucideIcon;
-  ring: 0 | 1;
+  ring: 0 | 1 | 2;
   /** What the technology itself is — a neutral descriptor, not a claim. */
   blurb: string;
+  /** The job it does inside a build. */
+  purpose: string;
+  /** Where it actually shows up in our work. */
+  usage: string;
 };
 
 export const technologies: Tech[] = [
-  { name: "Next.js", category: "Frontend", icon: Globe, ring: 0, blurb: "React framework with server rendering and file-based routing" },
-  { name: "React", category: "Frontend", icon: Blocks, ring: 0, blurb: "Component model for building user interfaces" },
-  { name: ".NET", category: "Backend", icon: Server, ring: 0, blurb: "Microsoft runtime and libraries for backend services" },
-  { name: "Node.js", category: "Backend", icon: Code2, ring: 0, blurb: "JavaScript runtime for servers and tooling" },
-  { name: "Python", category: "Backend", icon: Cpu, ring: 0, blurb: "General-purpose language, strong in data and automation" },
-  { name: "PostgreSQL", category: "Data", icon: Database, ring: 0, blurb: "Open-source relational database" },
-  { name: "SQL Server", category: "Data", icon: Database, ring: 1, blurb: "Microsoft relational database engine" },
-  { name: "Azure", category: "Cloud", icon: CloudCog, ring: 1, blurb: "Microsoft cloud platform" },
-  { name: "AWS", category: "Cloud", icon: CloudCog, ring: 1, blurb: "Amazon cloud platform" },
-  { name: "Docker", category: "Cloud", icon: Boxes, ring: 1, blurb: "Containers for reproducible builds and deploys" },
-  { name: "OpenAI", category: "AI", icon: Sparkles, ring: 1, blurb: "Hosted language and embedding models over an API" },
-  { name: "AI APIs", category: "AI", icon: BrainCircuit, ring: 1, blurb: "Model providers behind one integration layer" },
+  {
+    name: "Next.js",
+    category: "Frontend",
+    icon: Globe,
+    ring: 0,
+    blurb: "React framework with server rendering and file-based routing",
+    purpose: "Server rendering, routing, and asset optimisation in one framework.",
+    usage:
+      "Marketing sites, portals and product front-ends — this site included — where first paint and search visibility decide the outcome.",
+  },
+  {
+    name: ".NET",
+    category: "Backend",
+    icon: Server,
+    ring: 0,
+    blurb: "Microsoft runtime and libraries for backend services",
+    purpose: "Typed, long-lived services and APIs on the Microsoft runtime.",
+    usage:
+      "ERP and business systems where transactions, reporting and Windows-side integrations have to hold under audit.",
+  },
+  {
+    name: "PostgreSQL",
+    category: "Database",
+    icon: Database,
+    ring: 0,
+    blurb: "Open-source relational database",
+    purpose: "Relational storage with strong indexing, JSON and extensions.",
+    usage: "The default system of record for the new products and SaaS platforms we build.",
+  },
+  {
+    name: "OpenAI",
+    category: "AI",
+    icon: Sparkles,
+    ring: 0,
+    blurb: "Hosted language and embedding models over an API",
+    purpose: "Language and embedding models reachable over a single API.",
+    usage:
+      "Knowledge assistants and RAG retrieval — including the assistant that answers from a school's own data in EducationCloud.",
+  },
+  {
+    name: "React",
+    category: "Frontend",
+    icon: Blocks,
+    ring: 1,
+    blurb: "Component model for building user interfaces",
+    purpose: "The component model every interface in the stack is assembled from.",
+    usage:
+      "Dashboards, admin consoles and the interactive parts of our products, built on a shared design system.",
+  },
+  {
+    name: "Node.js",
+    category: "Backend",
+    icon: Code2,
+    ring: 1,
+    blurb: "JavaScript runtime for servers and tooling",
+    purpose: "JavaScript on the server, for APIs, background jobs and build tooling.",
+    usage:
+      "API layers and integration services that sit between a front-end and whatever systems it has to talk to.",
+  },
+  {
+    name: "SQL Server",
+    category: "Database",
+    icon: Database,
+    ring: 1,
+    blurb: "Microsoft relational database engine",
+    purpose: "Microsoft's relational engine, with its reporting and BI tooling attached.",
+    usage:
+      "Enterprise estates already standardised on Microsoft, including the legacy systems we modernise rather than replace.",
+  },
+  {
+    name: "Azure",
+    category: "Cloud",
+    icon: CloudCog,
+    ring: 1,
+    blurb: "Microsoft cloud platform",
+    purpose: "Compute, managed databases, identity and private networking.",
+    usage:
+      "Hosting, identity and managed data services for clients whose organisation already runs on Microsoft.",
+  },
+  {
+    name: "Python",
+    category: "Backend",
+    icon: Cpu,
+    ring: 2,
+    blurb: "General-purpose language, strong in data and automation",
+    purpose: "The language we reach for when the work is data, models or automation.",
+    usage:
+      "Document intelligence, computer vision and predictive analytics, plus the automation around a delivery.",
+  },
+  {
+    name: "AWS",
+    category: "Cloud",
+    icon: CloudCog,
+    ring: 2,
+    blurb: "Amazon cloud platform",
+    purpose: "Compute, storage, queues and managed data services at scale.",
+    usage:
+      "Cloud architecture and API infrastructure where the brief calls for AWS, sized for uptime and predictable cost.",
+  },
+  {
+    name: "Docker",
+    category: "DevOps",
+    icon: Boxes,
+    ring: 2,
+    blurb: "Containers for reproducible builds and deploys",
+    purpose: "Containers that make a build reproducible from a laptop to production.",
+    usage:
+      "Local, staging and production run the same image, promoted through our CI/CD pipelines.",
+  },
+  {
+    name: "AI APIs",
+    category: "AI",
+    icon: BrainCircuit,
+    ring: 2,
+    blurb: "Model providers behind one integration layer",
+    purpose: "One integration layer in front of several model providers.",
+    usage:
+      "Keeps a product free to move between models, and keeps evaluation and governance on our side rather than a vendor's.",
+  },
 ];
 
 /* ------------------------------------------------------------------

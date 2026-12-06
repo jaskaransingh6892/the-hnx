@@ -2054,6 +2054,832 @@
 }
 
 /* ============================================================
+   TECHNOLOGY ECOSYSTEM  (.eco-*)
+
+   A living orbital map of the stack: three counter-rotating rings
+   of nodes, each wired back to the hub, with energy running along
+   every connection.
+
+   All orbital motion is CSS, so it never touches the main thread.
+   A node is held upright by cancelling its two rotations — once for
+   the ring, once for its own offset angle — which also leaves the
+   innermost element sharing the page axes, so the magnetic pull and
+   the float can be plain translations. The only thing JavaScript
+   writes per frame is the pointer parallax.
+   ============================================================ */
+@keyframes eco-grid-pan {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(54px, 54px, 0); }
+}
+@keyframes eco-float-node {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -9px, 0); }
+}
+@keyframes eco-spark {
+  0% { transform: translateY(0); opacity: 0; }
+  12% { opacity: 0.9; }
+  82% { opacity: 0.9; }
+  100% { transform: translateY(var(--eco-run, -200px)); opacity: 0; }
+}
+@keyframes eco-dust {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.7; }
+  85% { opacity: 0.55; }
+  100% { transform: translate3d(var(--eco-dx, 14px), -110px, 0) scale(1); opacity: 0; }
+}
+@keyframes eco-breathe {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+@keyframes eco-status-ping {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  70%, 100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes eco-gradient-slide {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes eco-flow-down {
+  0% { transform: translateY(-120%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(480%); opacity: 0; }
+}
+
+@layer components {
+  /* The animated heading gradient, used for "a Logo Wall". */
+  .text-gradient-flow {
+    background: linear-gradient(
+      100deg,
+      #087f9c 0%,
+      #3e63e9 22%,
+      #7843d8 40%,
+      #087f9c 60%,
+      #3e63e9 78%,
+      #7843d8 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: eco-gradient-slide 9s linear infinite;
+  }
+
+  .eco {
+    --eco-px: 0px;
+    --eco-py: 0px;
+    --eco-rx: 0deg;
+    --eco-ry: 0deg;
+    --eco-mx: 50%;
+    --eco-my: 38%;
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 48%, #ffffff 100%);
+  }
+
+  /* ---------- ambient background ---------- */
+  .eco-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .eco-bg__grid {
+    position: absolute;
+    inset: -70px;
+    background-image:
+      linear-gradient(to right, rgb(62 99 233 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(62 99 233 / 0.05) 1px, transparent 1px);
+    background-size: 54px 54px;
+    -webkit-mask-image: radial-gradient(58% 52% at 50% 46%, #000 0%, transparent 76%);
+    mask-image: radial-gradient(58% 52% at 50% 46%, #000 0%, transparent 76%);
+    animation: eco-grid-pan 22s linear infinite;
+    will-change: transform;
+  }
+  .eco-bg__glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    animation: eco-breathe 9s ease-in-out infinite;
+  }
+  .eco-bg__glow--a {
+    top: 10%;
+    left: 50%;
+    width: 46rem;
+    height: 46rem;
+    margin-left: -23rem;
+    background: radial-gradient(circle, rgb(91 134 255 / 0.28), transparent 66%);
+  }
+  .eco-bg__glow--b {
+    right: 3%;
+    bottom: 2%;
+    width: 30rem;
+    height: 30rem;
+    background: radial-gradient(circle, rgb(120 67 216 / 0.16), transparent 68%);
+    animation-delay: -4s;
+  }
+  .eco-bg__glow--c {
+    bottom: 10%;
+    left: 1%;
+    width: 26rem;
+    height: 26rem;
+    background: radial-gradient(circle, rgb(8 127 156 / 0.14), transparent 68%);
+    animation-delay: -6.5s;
+  }
+  /* Follows the pointer across the whole section. */
+  .eco-bg__spot {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      26rem 26rem at var(--eco-mx) var(--eco-my),
+      rgb(62 99 233 / 0.1),
+      rgb(120 67 216 / 0.045) 42%,
+      transparent 72%
+    );
+  }
+  .eco-dust i {
+    position: absolute;
+    width: var(--eco-size, 3px);
+    height: var(--eco-size, 3px);
+    border-radius: 50%;
+    background: var(--eco-tint, #5b86ff);
+    box-shadow: 0 0 8px 1px var(--eco-tint, #5b86ff);
+    opacity: 0;
+    animation: eco-dust var(--eco-dur, 14s) linear infinite;
+    animation-delay: var(--eco-delay, 0s);
+    will-change: transform, opacity;
+  }
+
+  /* ---------- status pill ---------- */
+  .eco-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.95rem 0.45rem 0.8rem;
+    border: 1px solid rgb(10 155 107 / 0.22);
+    border-radius: 999px;
+    background: rgb(10 155 107 / 0.06);
+    color: #0a7d57;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .eco-status__dot {
+    position: relative;
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-hnx-live);
+    box-shadow: 0 0 10px 1px rgb(10 155 107 / 0.6);
+  }
+  .eco-status__dot::after {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color-hnx-live);
+    content: "";
+    animation: eco-status-ping 2.6s ease-out infinite;
+  }
+  .eco-status__bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 0.65rem;
+  }
+  .eco-status__bars i {
+    width: 2px;
+    height: 35%;
+    border-radius: 1px;
+    background: currentColor;
+    opacity: 0.55;
+    transform-origin: bottom;
+    animation: eco-breathe 1.6s ease-in-out infinite;
+  }
+  .eco-status__bars i:nth-child(2) { height: 72%; animation-delay: -0.5s; }
+  .eco-status__bars i:nth-child(3) { height: 100%; animation-delay: -1s; }
+
+  /* ---------- category filter chips ---------- */
+  .eco-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 0.95rem;
+    border: 1px solid rgb(69 96 155 / 0.14);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.82);
+    color: var(--color-mist-300);
+    font-size: 0.75rem;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: color 0.35s ease, border-color 0.35s ease, background-color 0.35s ease,
+      transform 0.35s cubic-bezier(0.22, 0.8, 0.26, 1), box-shadow 0.35s ease;
+  }
+  .eco-chip:hover { transform: translateY(-2px); color: var(--color-mist-100); }
+  .eco-chip__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--eco-accent, #3e63e9);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--eco-accent, #3e63e9) 14%, transparent);
+    transition: box-shadow 0.35s ease;
+  }
+  .eco-chip[aria-pressed="true"] {
+    border-color: color-mix(in oklab, var(--eco-accent, #3e63e9) 42%, transparent);
+    background: color-mix(in oklab, var(--eco-accent, #3e63e9) 9%, #fff);
+    color: var(--eco-accent, #3e63e9);
+    box-shadow: 0 10px 26px -16px color-mix(in oklab, var(--eco-accent, #3e63e9) 70%, transparent);
+  }
+  .eco-chip[aria-pressed="true"] .eco-chip__dot {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--eco-accent, #3e63e9) 22%, transparent);
+  }
+
+  /* ---------- the stage ---------- */
+  .eco-stage {
+    --eco-node: 2.85rem;
+    --eco-glyph: 1.2rem;
+    --eco-label: 0.625rem;
+    position: relative;
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+    aspect-ratio: 1 / 1;
+    perspective: 1500px;
+  }
+  @media (min-width: 1024px) {
+    .eco-stage { max-width: 37rem; --eco-node: 3.6rem; --eco-glyph: 1.5rem; --eco-label: 0.6875rem; }
+  }
+  @media (min-width: 1280px) {
+    .eco-stage { max-width: 46rem; --eco-node: 4.1rem; --eco-glyph: 1.7rem; }
+  }
+  @media (min-width: 1536px) {
+    .eco-stage { max-width: 50rem; --eco-node: 4.4rem; --eco-glyph: 1.85rem; }
+  }
+
+  .eco-stage__aura {
+    position: absolute;
+    inset: 14%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgb(91 134 255 / 0.3) 0%,
+      rgb(120 67 216 / 0.14) 42%,
+      transparent 70%
+    );
+    filter: blur(34px);
+    animation: eco-breathe 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Pointer tilt lives here so the rings inside stay flat and crisp. */
+  .eco-stage__tilt {
+    position: absolute;
+    inset: 0;
+    transform: rotateX(var(--eco-rx)) rotateY(var(--eco-ry));
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  /* One parallax layer per ring; --eco-depth separates them. */
+  .eco-layer {
+    position: absolute;
+    inset: 0;
+    transform: translate3d(
+      calc(var(--eco-px) * var(--eco-depth, 1)),
+      calc(var(--eco-py) * var(--eco-depth, 1)),
+      0
+    );
+    pointer-events: none;
+  }
+
+  .eco-orbit {
+    position: absolute;
+    inset: 0;
+    animation-name: spin;
+    animation-duration: var(--eco-dur, 60s);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: var(--eco-dir, normal);
+    will-change: transform;
+  }
+  .eco-counter {
+    animation-name: spin;
+    animation-duration: var(--eco-dur, 60s);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: var(--eco-dir-rev, reverse);
+  }
+
+  .eco-web {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .eco-web__ring {
+    fill: none;
+    stroke: rgb(65 95 175 / 0.2);
+    stroke-width: 1.4;
+    stroke-dasharray: 2 9;
+  }
+  .eco-web__mesh {
+    fill: rgb(91 134 255 / 0.03);
+    stroke: rgb(65 95 175 / 0.16);
+    stroke-width: 1.2;
+    stroke-dasharray: 5 7;
+  }
+  .eco-web__spoke {
+    stroke: var(--eco-accent, #3e63e9);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    opacity: 0.34;
+    transition: opacity 0.45s ease, stroke-width 0.45s ease;
+  }
+  .eco-web__spoke[data-state="on"] { opacity: 0.95; stroke-width: 2.8; }
+  .eco-web__spoke[data-state="off"] { opacity: 0.12; }
+  .eco-spark {
+    fill: var(--eco-accent, #3e63e9);
+    opacity: 0;
+    animation-name: eco-spark;
+    animation-duration: var(--eco-spark-dur, 3.4s);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    animation-iteration-count: infinite;
+    animation-delay: var(--eco-delay, 0s);
+    animation-direction: var(--eco-spark-dir, normal);
+  }
+  .eco-spark[data-state="on"] { animation-duration: calc(var(--eco-spark-dur, 3.4s) * 0.45); }
+  .eco-spark[data-state="off"] { animation-play-state: paused; }
+
+  /* ---------- a node ---------- */
+  .eco-slot { position: absolute; inset: 0; transform: rotate(var(--eco-a, 0deg)); }
+  .eco-anchor {
+    position: absolute;
+    left: 50%;
+    top: calc(50% - var(--eco-r, 30%));
+    transform: translate(-50%, -50%);
+  }
+  .eco-upright { transform: rotate(calc(var(--eco-a, 0deg) * -1)); }
+  .eco-floater {
+    animation-name: eco-float-node;
+    animation-duration: var(--eco-fdur, 7s);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-delay: var(--eco-fdelay, 0s);
+  }
+  .eco-enter { position: relative; display: block; }
+  /* The hub entrance wrapper is a grid item, so it has to carry the size
+     through or the core collapses to its text. */
+  .eco-hub > .eco-enter { width: 100%; height: 100%; }
+
+  .eco-node {
+    position: relative;
+    display: block;
+    width: var(--eco-node);
+    height: var(--eco-node);
+    border-radius: 50%;
+    pointer-events: auto;
+    cursor: pointer;
+    transform: translate3d(var(--eco-mag-x, 0px), var(--eco-mag-y, 0px), 0);
+    transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.26, 1), opacity 0.45s ease,
+      filter 0.45s ease;
+  }
+  .eco-node__disc {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 0.95);
+    border-radius: 50%;
+    background: linear-gradient(155deg, rgb(255 255 255 / 0.98), rgb(236 243 255 / 0.92));
+    box-shadow:
+      0 16px 34px -18px rgb(44 64 125 / 0.45),
+      inset 0 1px 0 rgb(255 255 255 / 0.9);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    transform: scale(var(--eco-scale, 1));
+    transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.26, 1), box-shadow 0.5s ease,
+      border-color 0.5s ease;
+  }
+  /* Category ring and its glow, both opened up as a node becomes active. */
+  .eco-node__disc::before {
+    position: absolute;
+    inset: -4px;
+    border: 1.5px solid color-mix(in oklab, var(--eco-accent, #3e63e9) 38%, transparent);
+    border-radius: 50%;
+    content: "";
+    opacity: 0.45;
+    transition: opacity 0.5s ease, inset 0.5s ease;
+  }
+  .eco-node__disc::after {
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--eco-accent, #3e63e9) 30%, transparent),
+      transparent 68%
+    );
+    content: "";
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+  .eco-node__glyph {
+    display: grid;
+    place-items: center;
+    width: var(--eco-glyph);
+    height: var(--eco-glyph);
+  }
+  .eco-node__glyph svg { width: 100%; height: 100%; }
+  .eco-node__name {
+    position: absolute;
+    top: calc(100% + 0.45rem);
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--color-mist-300);
+    font-size: var(--eco-label, 0.6875rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: color 0.4s ease, opacity 0.4s ease;
+  }
+
+  .eco-node[data-state="on"] { --eco-scale: 1.3; z-index: 4; }
+  .eco-node[data-state="on"] .eco-node__disc {
+    border-color: color-mix(in oklab, var(--eco-accent, #3e63e9) 50%, #fff);
+    box-shadow:
+      0 24px 46px -18px color-mix(in oklab, var(--eco-accent, #3e63e9) 65%, transparent),
+      inset 0 1px 0 rgb(255 255 255);
+  }
+  .eco-node[data-state="on"] .eco-node__disc::before { inset: -7px; opacity: 1; }
+  .eco-node[data-state="on"] .eco-node__disc::after { opacity: 1; }
+  .eco-node[data-state="on"] .eco-node__name {
+    color: var(--eco-accent, #3e63e9);
+    font-weight: 700;
+  }
+  .eco-node[data-state="near"] { opacity: 0.88; }
+  .eco-node[data-state="off"] { opacity: 0.32; filter: saturate(0.5); }
+  .eco-node[data-state="off"] .eco-node__name { opacity: 0.45; }
+
+  /* Hovering or tabbing a node freezes every orbit, so the thing being read
+     holds still — and so does the card anchored to it. */
+  .eco-stage[data-held="true"] :is(.eco-orbit, .eco-counter, .eco-floater) {
+    animation-play-state: paused;
+  }
+  /* Nothing moves while the section is off screen. */
+  .eco[data-inview="false"]
+    :is(.eco-orbit, .eco-counter, .eco-floater, .eco-spark, .eco-bg__grid, .eco-bg__glow,
+      .eco-dust i, .eco-stage__aura, .eco-hub__ring, .eco-hub__halo, .eco-net__pulse,
+      .eco-status__bars i) {
+    animation-play-state: paused;
+  }
+
+  /* ---------- the hub ---------- */
+  .eco-hub {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 23%;
+    height: 23%;
+    transform: translate(-50%, -50%);
+  }
+  .eco-hub__halo {
+    position: absolute;
+    inset: -34%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(62 99 233 / 0.26), transparent 68%);
+    filter: blur(16px);
+    animation: eco-breathe 4.5s ease-in-out infinite;
+  }
+  .eco-hub__ring {
+    position: absolute;
+    inset: -6%;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      #087f9c 40deg,
+      transparent 110deg,
+      #3e63e9 170deg,
+      transparent 230deg,
+      #7843d8 300deg,
+      transparent 350deg
+    );
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+    opacity: 0.9;
+    animation: spin 7s linear infinite;
+  }
+  .eco-hub__core {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    gap: 0.1rem;
+    border: 1px solid rgb(255 255 255);
+    border-radius: 50%;
+    background: linear-gradient(150deg, #ffffff 0%, #eaf1ff 62%, #f1ebff 100%);
+    box-shadow:
+      0 26px 70px -26px rgb(62 99 233 / 0.46),
+      inset 0 2px 10px rgb(255 255 255 / 0.9);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .eco-hub__mark { filter: drop-shadow(0 8px 16px rgb(62 99 233 / 0.26)); }
+  .eco-hub__name {
+    color: var(--color-mist-100);
+    font-family: var(--font-display);
+    font-size: clamp(0.7rem, 1.6vw, 0.95rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .eco-hub__sub {
+    color: var(--color-mist-400);
+    font-family: var(--font-mono);
+    font-size: clamp(0.44rem, 0.95vw, 0.58rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- the hover card ---------- */
+  .eco-card {
+    --eco-shift: 2.6rem;
+    position: absolute;
+    z-index: 20;
+    width: 17.5rem;
+    padding: 1.05rem 1.15rem 1.15rem;
+    border: 1px solid rgb(255 255 255 / 0.85);
+    border-radius: 1.1rem;
+    background: linear-gradient(158deg, rgb(255 255 255 / 0.93), rgb(243 247 255 / 0.86));
+    box-shadow:
+      0 30px 70px -30px rgb(32 50 104 / 0.55),
+      0 2px 10px -6px rgb(32 50 104 / 0.2);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(var(--eco-shift), -50%) scale(0.94);
+    transform-origin: left center;
+    transition: opacity 0.3s ease, transform 0.42s cubic-bezier(0.22, 0.8, 0.26, 1),
+      visibility 0s linear 0.3s;
+    pointer-events: none;
+  }
+  @media (max-width: 1023px) {
+    .eco-card { width: 14.5rem; --eco-shift: 2rem; padding: 0.9rem 1rem 1rem; }
+  }
+  .eco-card[data-flip="true"] {
+    transform: translate(calc(var(--eco-shift) * -1 - 100%), -50%) scale(0.94);
+    transform-origin: right center;
+  }
+  .eco-card[data-show="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(var(--eco-shift), -50%) scale(1);
+    transition-delay: 0s;
+  }
+  .eco-card[data-show="true"][data-flip="true"] {
+    transform: translate(calc(var(--eco-shift) * -1 - 100%), -50%) scale(1);
+  }
+  /* Animated gradient hairline in the category colour. */
+  .eco-card::before {
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      130deg,
+      color-mix(in oklab, var(--eco-accent, #3e63e9) 85%, transparent),
+      transparent 38%,
+      transparent 62%,
+      color-mix(in oklab, var(--eco-accent, #3e63e9) 60%, transparent)
+    );
+    background-size: 220% 220%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    content: "";
+    animation: eco-gradient-slide 5s linear infinite;
+    pointer-events: none;
+  }
+  .eco-card__head { display: flex; align-items: center; gap: 0.6rem; }
+  .eco-card__glyph {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+    border-radius: 0.65rem;
+    background: color-mix(in oklab, var(--eco-accent, #3e63e9) 11%, #fff);
+  }
+  .eco-card__glyph svg { width: 1.05rem; height: 1.05rem; }
+  .eco-card__cat {
+    display: block;
+    color: var(--eco-accent, #3e63e9);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .eco-card__title {
+    color: var(--color-mist-100);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .eco-card__blurb {
+    margin-top: 0.7rem;
+    color: var(--color-mist-300);
+    font-size: 0.78125rem;
+    line-height: 1.5;
+  }
+  .eco-card__rows { margin-top: 0.75rem; display: grid; gap: 0.55rem; }
+  .eco-card__row { padding-top: 0.55rem; border-top: 1px solid rgb(69 96 155 / 0.12); }
+  .eco-card__label {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--color-mist-400);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .eco-card__value { color: var(--color-mist-200); font-size: 0.75rem; line-height: 1.5; }
+
+  .eco-hint { color: var(--color-mist-400); font-size: 0.75rem; text-align: center; }
+
+  /* ---------- mobile: the vertical network ---------- */
+  .eco-net { position: relative; display: grid; gap: 0.6rem; }
+  .eco-net__hub {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgb(255 255 255);
+    border-radius: 1rem;
+    background: linear-gradient(150deg, #ffffff, #eaf1ff 70%, #f2ecff);
+    box-shadow: 0 20px 44px -26px rgb(62 99 233 / 0.5);
+  }
+  .eco-net__hub strong {
+    display: block;
+    color: var(--color-mist-100);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .eco-net__hub-sub {
+    display: block;
+    color: var(--color-mist-400);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .eco-net__list { position: relative; display: grid; gap: 0.5rem; padding-left: 1.6rem; }
+  /* The spine, with a packet running down it. */
+  .eco-net__list::before {
+    position: absolute;
+    top: -0.6rem;
+    bottom: 1.5rem;
+    left: 0.62rem;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(
+      180deg,
+      rgb(62 99 233 / 0.45),
+      rgb(120 67 216 / 0.28) 55%,
+      transparent
+    );
+    content: "";
+  }
+  .eco-net__pulse {
+    position: absolute;
+    top: 0;
+    left: 0.44rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--color-hnx-blue);
+    box-shadow: 0 0 10px 2px rgb(62 99 233 / 0.55);
+    animation: eco-flow-down 4.2s linear infinite;
+  }
+  .eco-net__item { position: relative; transition: opacity 0.4s ease; }
+  /* The elbow from the spine into the row. */
+  .eco-net__item::before {
+    position: absolute;
+    top: 1.55rem;
+    left: -0.98rem;
+    width: 0.98rem;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--eco-accent, #3e63e9) 55%, transparent),
+      color-mix(in oklab, var(--eco-accent, #3e63e9) 18%, transparent)
+    );
+    content: "";
+  }
+  .eco-net__item[data-dim="true"] { opacity: 0.32; }
+  .eco-net__row {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 0.85rem;
+    border: 1px solid rgb(69 96 155 / 0.13);
+    border-radius: 0.9rem;
+    background: rgb(255 255 255 / 0.92);
+    text-align: left;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .eco-net__item[data-open="true"] .eco-net__row {
+    border-color: color-mix(in oklab, var(--eco-accent, #3e63e9) 40%, transparent);
+    box-shadow: 0 16px 34px -24px color-mix(in oklab, var(--eco-accent, #3e63e9) 80%, transparent);
+  }
+  .eco-net__glyph {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
+    border: 1px solid color-mix(in oklab, var(--eco-accent, #3e63e9) 24%, transparent);
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--eco-accent, #3e63e9) 8%, #fff);
+  }
+  .eco-net__glyph svg { width: 1.15rem; height: 1.15rem; }
+  .eco-net__text { flex: 1; min-width: 0; }
+  .eco-net__name {
+    display: block;
+    color: var(--color-mist-100);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .eco-net__cat {
+    display: block;
+    color: var(--eco-accent, #3e63e9);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .eco-net__chevron {
+    flex: none;
+    color: var(--color-mist-400);
+    transition: transform 0.4s cubic-bezier(0.22, 0.8, 0.26, 1), color 0.3s ease;
+  }
+  .eco-net__item[data-open="true"] .eco-net__chevron {
+    color: var(--eco-accent, #3e63e9);
+    transform: rotate(180deg);
+  }
+  .eco-net__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s cubic-bezier(0.22, 0.8, 0.26, 1);
+  }
+  .eco-net__item[data-open="true"] .eco-net__panel { grid-template-rows: 1fr; }
+  .eco-net__panel > div { overflow: hidden; }
+  .eco-net__body {
+    margin: 0.4rem 0 0.2rem;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid rgb(69 96 155 / 0.1);
+    border-radius: 0.85rem;
+    background: linear-gradient(
+      158deg,
+      color-mix(in oklab, var(--eco-accent, #3e63e9) 5%, #fff),
+      rgb(248 250 255 / 0.9)
+    );
+  }
+  .eco-net__blurb { color: var(--color-mist-300); font-size: 0.8125rem; line-height: 1.55; }
+  .eco-net__meta { margin-top: 0.6rem; }
+  .eco-net__meta span {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--color-mist-400);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .eco-net__meta p { color: var(--color-mist-200); font-size: 0.78125rem; line-height: 1.5; }
+}
+
+/* ============================================================
    ACCESSIBILITY
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
@@ -2082,4 +2908,13 @@
   .chapter-rail { display: none !important; }
   .rv-word { overflow: visible !important; }
   .hnx-marquee { transform: none !important; }
+
+  /* The ecosystem keeps its layout but stops moving: no orbit, no float,
+     no parallax tilt, no energy along the connections. */
+  .eco-stage__tilt { transform: none !important; }
+  .eco-layer { transform: none !important; }
+  .eco-floater { transform: none !important; }
+  .eco-node { transform: none !important; }
+  .eco-spark, .eco-dust, .eco-net__pulse { display: none !important; }
+  .eco-bg__spot { opacity: 0.5 !important; }
 }

@@ -22,6 +22,7 @@ export function SectionHeading({
   eyebrow,
   title,
   highlight,
+  highlightClassName,
   description,
   align = "center",
   className,
@@ -29,6 +30,8 @@ export function SectionHeading({
   eyebrow?: string;
   title: ReactNode;
   highlight?: string;
+  /** Overrides the gradient applied to the highlighted words. */
+  highlightClassName?: string;
   description?: ReactNode;
   align?: "center" | "left";
   className?: string;
@@ -55,7 +58,9 @@ export function SectionHeading({
         )}
       >
         {title}
-        {highlight ? <span className="text-gradient-accent"> {highlight}</span> : null}
+        {highlight ? (
+          <span className={cn("text-gradient-accent", highlightClassName)}> {highlight}</span>
+        ) : null}
       </LineReveal>
 
       {description ? (
