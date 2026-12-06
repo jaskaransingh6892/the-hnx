@@ -97,14 +97,7 @@ export function TestimonialsSection() {
               {testimonials.map((item, index) => (
                 <StaggerItem
                   key={item.name}
-                  // An odd count leaves the final card alone in its row; let it
-                  // span instead. An even count already fills the grid.
-                  className={cn(
-                    "h-full",
-                    testimonials.length % 2 === 1 &&
-                      index === testimonials.length - 1 &&
-                      "lg:col-span-2",
-                  )}
+                  className={cn("h-full", index === testimonials.length - 1 && "lg:col-span-2")}
                 >
                   <article
                     className={cn(

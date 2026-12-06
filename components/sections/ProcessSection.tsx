@@ -31,9 +31,7 @@ export function ProcessSection() {
       // Each step owns its trigger. Driving them all from the section's top
       // meant the lower steps finished animating while still far below the
       // fold, so by the time you scrolled down there was nothing left to see.
-      // Scoped to root, not the document: gsap.context() only rewrites
-      // selector strings handed to tween methods, not this lookup.
-      const steps = [...root.querySelectorAll<HTMLElement>("[data-process='step']")];
+      const steps = gsap.utils.toArray<HTMLElement>("[data-process='step']");
       for (const step of steps) {
         gsap.from(step, {
           opacity: 0,
