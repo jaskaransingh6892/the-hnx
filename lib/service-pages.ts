@@ -24,7 +24,7 @@ export type ServicePage = {
 
 export const servicePages: Record<string, ServicePage> = {
   "web-development": {
-    metaTitle: "Web Development Company — Custom Websites & Web Applications",
+    metaTitle: "Web Development Company — Sites & Web Apps",
     metaDescription:
       "Custom website and web application development: fast, search-visible marketing sites, customer portals, and platforms your team can edit without a developer.",
     h1: "Web development that earns its traffic",
@@ -100,7 +100,7 @@ export const servicePages: Record<string, ServicePage> = {
   },
 
   "custom-software": {
-    metaTitle: "Custom Software Development Company — Bespoke Business Systems",
+    metaTitle: "Custom Software Development Company",
     metaDescription:
       "Custom software development for businesses that have outgrown off-the-shelf tools: bespoke systems, legacy modernisation, and platform re-architecture.",
     h1: "Custom software for the way you already work",
@@ -176,7 +176,7 @@ export const servicePages: Record<string, ServicePage> = {
   },
 
   "erp-business-systems": {
-    metaTitle: "ERP & CRM Development Company — Custom Business Systems",
+    metaTitle: "ERP & CRM Development Company — Custom Systems",
     metaDescription:
       "Custom ERP and CRM development that unifies finance, inventory, sales, and people into one system — built around your operations, deployed module by module.",
     h1: "ERP and CRM built around your operations",
@@ -328,9 +328,9 @@ export const servicePages: Record<string, ServicePage> = {
   },
 
   "mobile-applications": {
-    metaTitle: "Mobile App Development Company — iOS & Android Applications",
+    metaTitle: "Mobile App Development Company — iOS & Android",
     metaDescription:
-      "iOS and Android app development with offline resilience, native performance, and store release engineering — cross-platform where it fits, native where it counts.",
+      "iOS and Android app development with offline resilience, native performance, and store release engineering — cross-platform or native as it fits.",
     h1: "Mobile apps that hold up outside the office",
     intro: [
       "The phone is where most software is now used, and it is the least forgiving place to run it. Connections drop, batteries drain, and the person holding it is standing up, in a hurry, often outdoors. An app that only works on office wifi is not finished.",
@@ -404,7 +404,7 @@ export const servicePages: Record<string, ServicePage> = {
   },
 
   "desktop-applications": {
-    metaTitle: "Desktop Application Development — Windows, macOS & Linux Software",
+    metaTitle: "Desktop App Development — Windows, macOS, Linux",
     metaDescription:
       "Desktop software development for teams needing local processing power, hardware integration, and offline reliability across Windows, macOS, and Linux.",
     h1: "Desktop software for work the browser cannot do",
@@ -480,7 +480,7 @@ export const servicePages: Record<string, ServicePage> = {
   },
 
   "ai-automation": {
-    metaTitle: "AI Development Services — RAG, Private LLMs & Automation",
+    metaTitle: "AI Development — RAG, Private LLMs & Automation",
     metaDescription:
       "AI development for RAG assistants, private LLMs, computer vision, predictive analytics, and workflow automation with evaluation and human review.",
     h1: "AI development for real business workflows",
@@ -572,7 +572,7 @@ export const servicePages: Record<string, ServicePage> = {
   },
 
   "cloud-api": {
-    metaTitle: "Cloud Solutions & API Development — DevOps, CI/CD, Integrations",
+    metaTitle: "Cloud Solutions & API Development — DevOps",
     metaDescription:
       "Cloud architecture, API development and integration, CI/CD pipelines, and monitoring built for uptime, observability, and predictable monthly cost.",
     h1: "Cloud and APIs, without the surprise invoice",
@@ -648,7 +648,7 @@ export const servicePages: Record<string, ServicePage> = {
   },
 
   "ui-ux-design": {
-    metaTitle: "UI/UX Design Services — Product Design, Design Systems, Prototypes",
+    metaTitle: "UI/UX Design Services — Product Design Systems",
     metaDescription:
       "UI/UX design for complex products: user research, interface systems, interactive prototypes, and usability and accessibility audits that reduce support load.",
     h1: "Interface design for genuinely complex products",

@@ -140,7 +140,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
 
   myinventory: {
-    metaTitle: "MyInventory — Retail Stock & Billing Software Case Study",
+    metaTitle: "MyInventory — Retail Stock & Billing Software",
     metaDescription:
       "How we built MyInventory: GST-ready retail billing, barcode stock control, multi-store inventory, home delivery, and an online storefront on one system.",
     h1: "MyInventory",
@@ -226,9 +226,9 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
 
   concreteiq: {
-    metaTitle: "ConcreteIQ — Concrete Cube Testing Software Case Study",
+    metaTitle: "ConcreteIQ — Concrete Cube Testing Software",
     metaDescription:
-      "How we built ConcreteIQ: 7, 14 and 28-day cube tests raised from the casting date, strength and pass/fail derived on submit, numbered reports delivered on WhatsApp with read receipts.",
+      "How we built ConcreteIQ: 7, 14 and 28-day cube tests raised from the casting date, strength and pass/fail on submit, numbered reports sent on WhatsApp.",
     h1: "ConcreteIQ",
     standfirst:
       "Quality control for ready-mix concrete plants, built so one entry carries the rest — cast a cube and its three tests, its strength calculations, its numbered report and its delivery to the customer all follow from that.",
@@ -335,7 +335,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
 
   educationcloud: {
-    metaTitle: "EducationCloud — School Management Software Case Study",
+    metaTitle: "EducationCloud — School Management Software",
     metaDescription:
       "How we built EducationCloud: a school portal covering students, teachers, homework, exams, fees, a parent app, an AI assistant, and the PM POSHAN workflow.",
     h1: "EducationCloud",

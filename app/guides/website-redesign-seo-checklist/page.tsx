@@ -12,7 +12,7 @@ const pageUrl = site.url + path;
 const pageTitle = "Website Redesign SEO Checklist";
 const socialImage = site.url + "/brand/social/social-card-og-1200x630.png";
 const description =
-  "Plan a website redesign with search visibility in mind: inventory existing URLs, map redirects, preserve useful content, verify canonicals and sitemaps, and monitor the launch.";
+  "Plan a website redesign without losing search visibility: inventory URLs, map redirects, verify canonicals and sitemaps, and monitor the launch.";
 
 export const metadata: Metadata = {
   title: pageTitle,

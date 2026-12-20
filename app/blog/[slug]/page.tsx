@@ -23,7 +23,7 @@ export async function generateMetadata({
   const author = getAuthor(post.author);
 
   return {
-    title: { absolute: `${post.title} | ${site.name}` },
+    title: { absolute: `${post.metaTitle ?? post.title} | ${site.name}` },
     description: post.summary,
     // Overrides the site-wide rel="author" from the root layout, which points
     // at the homepage. On an article it should name the person, matching the

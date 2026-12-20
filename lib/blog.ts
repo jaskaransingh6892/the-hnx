@@ -26,6 +26,13 @@ export type BlogPost = {
   publishedAt: string;
   image?: string;
   /**
+   * Shorter title used only for the <title> tag and the SERP entry, for
+   * posts whose headline would be truncated once " | The HNX" is appended.
+   * The visible h1 and the listing card always use `title` — a headline
+   * trimmed to fit a search result reads badly on the page itself.
+   */
+  metaTitle?: string;
+  /**
    * Slug of the team member credited with the post, resolved through
    * `lib/authors.ts`. Each post below is assigned to the person whose
    * published specialty matches its category, which is the only mapping this
@@ -39,6 +46,7 @@ export type BlogPost = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "why-custom-erp-beats-off-the-shelf",
+    metaTitle: "Why Custom ERP Beats Off-the-Shelf",
     author: "aanya-desai",
     title: "Why Custom ERP Beats Off-the-Shelf for Growing Teams",
     summary:
@@ -81,6 +89,7 @@ If you are evaluating a replacement for disconnected retail or operations tools,
   },
   {
     slug: "vapt-checklist-before-you-launch",
+    metaTitle: "Website & API VAPT Checklist: What to Prepare",
     author: "ishaan-verma",
     title: "Website & API VAPT Checklist: What to Prepare Before Testing",
     summary:
@@ -124,6 +133,7 @@ For a detailed preparation checklist, see our [Website & API VAPT checklist](/gu
   },
   {
     slug: "ai-assistants-that-cite-sources",
+    metaTitle: "AI Assistants That Cite Sources: Grounding RAG",
     author: "neha-rao",
     title: "AI Assistants That Cite Sources: Grounding RAG in Your Data",
     summary:
@@ -196,6 +206,7 @@ Our [Website redesign SEO checklist](/guides/website-redesign-seo-checklist) cov
   },
   {
     slug: "building-nabz-clinic-os",
+    metaTitle: "Building Nabz: Clinic Software for Practices",
     author: "kabir-sharma",
     title: "Building Nabz: Clinic Software for Practices That Run on Paper",
     summary:
