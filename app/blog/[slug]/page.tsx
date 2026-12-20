@@ -9,6 +9,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import { getBlogPost, getRelatedPosts, getBlogPostsByCategory, blogCategories } from "@/lib/blog";
 import { site } from "@/lib/site";
 import { LineReveal } from "@/components/motion/LineReveal";
+import { AuthorBox, AuthorByline } from "@/components/ui/AuthorBox";
+import { authorId, authorPath, getAuthor, personSchema } from "@/lib/authors";
 
 export async function generateMetadata({
   params,
@@ -18,16 +20,25 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) return {};
+  const author = getAuthor(post.author);
 
   return {
     title: { absolute: `${post.title} | ${site.name}` },
     description: post.summary,
+    // Overrides the site-wide rel="author" from the root layout, which points
+    // at the homepage. On an article it should name the person, matching the
+    // visible byline and the BlogPosting author node.
+    ...(author
+      ? { authors: [{ name: author.name, url: `${site.url}${authorPath(author)}` }] }
+      : {}),
     alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       type: "article",
       title: post.title,
       description: post.summary,
       url: `${site.url}/blog/${slug}`,
+      publishedTime: post.publishedAt,
+      authors: author ? [`${site.url}${authorPath(author)}`] : undefined,
     },
     twitter: {
       card: "summary_large_image",
@@ -53,9 +64,51 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const related = getRelatedPosts(slug);
+  const author = getAuthor(post.author);
+  const url = `${site.url}/blog/${slug}`;
+
+  /* These pages carried no structured data at all, so nothing told a crawler
+     the document was an article, who wrote it, or when. BlogPosting supplies
+     all three; the author is referenced by @id and described once as a Person
+     so the byline, the team page, and this node are one entity. */
+  const schema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      headline: post.title,
+      description: post.summary,
+      url,
+      mainEntityOfPage: { "@type": "WebPage", "@id": url },
+      datePublished: post.publishedAt,
+      dateModified: post.publishedAt,
+      inLanguage: "en",
+      articleSection: post.category,
+      publisher: { "@id": `${site.url}/#organization` },
+      image: `${site.url}/opengraph-image`,
+      ...(author
+        ? { author: { "@id": authorId(author) } }
+        : { author: { "@id": `${site.url}/#organization` } }),
+    },
+    ...(author ? [{ "@context": "https://schema.org", ...personSchema(author) }] : []),
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+        { "@type": "ListItem", position: 2, name: "Journal", item: `${site.url}/blog` },
+        { "@type": "ListItem", position: 3, name: post.title, item: url },
+      ],
+    },
+  ];
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\u003c") }}
+      />
       <PageHero
         eyebrow={post.category}
         title={post.title}
@@ -81,9 +134,17 @@ export default async function BlogPostPage({
                 </span>
                 <span className="eyebrow font-semibold text-hnx-blue">{post.category}</span>
               </div>
-              <time className="font-mono text-[0.75rem] tracking-[0.18em] text-mist-400 uppercase">
-                {post.publishedAt}
-              </time>
+              {author ? (
+                <AuthorByline
+                  author={author}
+                  publishedAt={post.publishedAt}
+                  readTime={post.readTime}
+                />
+              ) : (
+                <time className="font-mono text-[0.75rem] tracking-[0.18em] text-mist-400 uppercase">
+                  {post.publishedAt}
+                </time>
+              )}
               {/* PageHero above already renders post.title as the page h1.
                   This in-article repeat is a second visual title, so it has to
                   be an h2 — two h1s on one document leave crawlers guessing
@@ -145,6 +206,15 @@ export default async function BlogPostPage({
                 );
               })}
             </div>
+
+            {/* Closing the article with the author box is what turns a byline
+                into an E-E-A-T signal: the reader finishes the advice and
+                immediately sees who gave it and what they work on. */}
+            {author ? (
+              <Reveal>
+                <AuthorBox author={author} className="mt-14" />
+              </Reveal>
+            ) : null}
           </article>
 
           <aside className="lg:sticky lg:top-24 flex flex-col gap-6">

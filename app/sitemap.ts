@@ -46,5 +46,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...pages, ...servicePages, ...productPages, ...guideIndex, ...guidePages];
+  // The team page is the target of every author byline on the site, so it
+  // needs to be crawlable in its own right for those links to carry weight.
+  const teamPage: MetadataRoute.Sitemap = [
+    {
+      url: url("/about/team"),
+      lastModified: RECENT_CONTENT_UPDATE,
+    },
+  ];
+
+  return [
+    ...pages,
+    ...teamPage,
+    ...servicePages,
+    ...productPages,
+    ...guideIndex,
+    ...guidePages,
+  ];
 }

@@ -12,6 +12,25 @@ const wwwHost = canonicalHost.startsWith("www.")
   ? canonicalHost.slice(4)
   : `www.${canonicalHost}`;
 
+/**
+ * URL mapping for slug changes.
+ *
+ * Audit result (Dec 2026): every route on this site is already a short,
+ * hyphenated, keyword-descriptive slug — /services/web-development,
+ * /products/nabz, /blog/vapt-checklist-before-you-launch. There are no
+ * numeric ids, no `?page-id=` parameters, and no dynamic query routing, so
+ * there is nothing to rewrite and nothing to redirect from today.
+ *
+ * This map is where a rename goes when one is needed. Moving a URL discards
+ * the ranking it has accumulated unless a 301/308 carries it across, so add
+ * the old -> new pair here in the same commit that changes the slug, and
+ * never delete an entry: the redirect has to outlive the external links and
+ * the search index that still point at the old address.
+ */
+const legacyUrlMap: { from: string; to: string }[] = [
+  // { from: "/services/old-slug", to: "/services/new-slug" },
+];
+
 const nextConfig: NextConfig = {
   images: {
     /**
@@ -25,6 +44,11 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      ...legacyUrlMap.map((entry) => ({
+        source: entry.from,
+        destination: entry.to,
+        permanent: true,
+      })),
       /**
        * Fold the `www` variant into the canonical host with a 308 so the two
        * hostnames never compete as separate URLs in search. Paired with the

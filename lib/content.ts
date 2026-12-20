@@ -589,39 +589,99 @@ export const principles: Feature[] = [
    TEAM
 ------------------------------------------------------------------ */
 export type TeamMember = {
+  /** Stable id used for the /about/team anchor and the author byline link. */
+  slug: string;
   name: string;
   role: string;
   bio: string;
+  /**
+   * What this person actually works on, restated from their bio so author
+   * boxes and Person schema have concrete subject matter to show.
+   */
+  focus: string[];
+  /**
+   * Certifications and formal qualifications, e.g. "OSCP", "AWS Solutions
+   * Architect". LEFT EMPTY ON PURPOSE: these are factual claims about real
+   * people and nothing in this repo records them. Fill them in with the
+   * real ones — the author box and Person schema render them automatically
+   * and omit the section entirely while the array is empty. Never put a
+   * credential here that the person does not actually hold.
+   */
+  credentials: string[];
+  /**
+   * Years of professional experience. Same rule as `credentials`: set it
+   * only to a real number, otherwise leave it undefined and the UI hides it.
+   */
+  experienceYears?: number;
+  /**
+   * Public professional profiles (LinkedIn, GitHub, a personal site). These
+   * become `sameAs` on the Person node, which is how a search engine links
+   * the byline to a real identity — the single strongest E-E-A-T signal
+   * available. Add the real URLs; an empty list renders no links.
+   */
+  profiles: { label: string; href: string }[];
   icon: LucideIcon;
 };
 
 export const team: TeamMember[] = [
   {
+    slug: "aanya-desai",
     name: "Aanya Desai",
     role: "Engineering Lead",
     bio:
       "Builds distributed systems and cloud infrastructure. Formerly at a fintech platform handling millions of transactions daily.",
+    focus: [
+      "Distributed systems",
+      "Cloud infrastructure",
+      "ERP and platform architecture",
+    ],
+    credentials: [],
+    profiles: [],
     icon: Network,
   },
   {
+    slug: "kabir-sharma",
     name: "Kabir Sharma",
     role: "Product Design",
     bio:
       "Designs interfaces for complex workflows — ERPs, dashboards, and clinic software — with a focus on accessibility.",
+    focus: [
+      "Product and interface design",
+      "Complex workflow UX",
+      "Accessibility",
+    ],
+    credentials: [],
+    profiles: [],
     icon: Palette,
   },
   {
+    slug: "ishaan-verma",
     name: "Ishaan Verma",
     role: "Security & VAPT",
     bio:
       "Runs website and API penetration tests, with an emphasis on access control and business-logic flaws scanners miss.",
+    focus: [
+      "Website and API penetration testing",
+      "Access control review",
+      "Business-logic vulnerabilities",
+    ],
+    credentials: [],
+    profiles: [],
     icon: ShieldCheck,
   },
   {
+    slug: "neha-rao",
     name: "Neha Rao",
     role: "AI & Automation",
     bio:
       "Deploys private LLMs and RAG assistants, with evaluation frameworks that keep outputs grounded in source data.",
+    focus: [
+      "Private LLM deployment",
+      "Retrieval-augmented generation",
+      "Model evaluation",
+    ],
+    credentials: [],
+    profiles: [],
     icon: BrainCircuit,
   },
 ];

@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { team } from "@/lib/content";
@@ -32,7 +34,12 @@ export function TeamSection() {
                     </div>
                     <div>
                       <h3 className="font-display text-base font-bold text-mist-100">
-                        {member.name}
+                        <Link
+                          href={`/about/team#${member.slug}`}
+                          className="underline-offset-4 transition-colors duration-300 hover:text-hnx-cyan hover:underline"
+                        >
+                          {member.name}
+                        </Link>
                       </h3>
                       <p className="text-[0.8125rem] text-mist-400">{member.role}</p>
                     </div>
@@ -45,6 +52,16 @@ export function TeamSection() {
             </StaggerItem>
           ))}
         </Stagger>
+
+        <Reveal>
+          <Link
+            href="/about/team"
+            className="inline-flex items-center gap-1.5 self-start text-[0.875rem] font-semibold text-hnx-blue transition-colors duration-300 hover:text-hnx-cyan"
+          >
+            Read the full team bios
+            <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

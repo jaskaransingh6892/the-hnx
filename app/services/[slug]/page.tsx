@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
+import { PracticeLead } from "@/components/ui/AuthorBox";
+import { getServiceLead, personSchema } from "@/lib/authors";
 import { CTASection } from "@/components/sections/CTASection";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
@@ -105,6 +107,7 @@ export default async function ServiceDetailPage({
     ? `/contact?type=${encodeURIComponent(contactTypes[slug])}`
     : "/contact";
   const url = `${site.url}/services/${slug}`;
+  const lead = getServiceLead(slug);
 
   /* Service describes the offering; BreadcrumbList describes its position in
      the site. The visible FAQs remain useful, but Google retired FAQ rich
@@ -147,6 +150,9 @@ export default async function ServiceDetailPage({
         { "@type": "ListItem", position: 3, name: service.title, item: url },
       ],
     },
+    // Naming the practice lead puts a real, identifiable person on an
+    // otherwise anonymous service page, which is the expertise half of E-E-A-T.
+    ...(lead ? [{ "@context": "https://schema.org", ...personSchema(lead) }] : []),
   ];
 
   return (
@@ -195,6 +201,12 @@ export default async function ServiceDetailPage({
               </p>
             </Reveal>
           ))}
+
+          {lead ? (
+            <Reveal delay={0.12}>
+              <PracticeLead author={lead} className="mt-4 max-w-3xl" />
+            </Reveal>
+          ) : null}
         </div>
       </section>
 

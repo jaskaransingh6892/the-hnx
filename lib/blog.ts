@@ -25,11 +25,21 @@ export type BlogPost = {
   readTime: string;
   publishedAt: string;
   image?: string;
+  /**
+   * Slug of the team member credited with the post, resolved through
+   * `lib/authors.ts`. Each post below is assigned to the person whose
+   * published specialty matches its category, which is the only mapping this
+   * repo supports on its own — CONFIRM these against who actually wrote each
+   * piece before relying on them. A byline naming the wrong person is a worse
+   * trust signal than no byline at all.
+   */
+  author: string;
 };
 
 export const blogPosts: BlogPost[] = [
   {
     slug: "why-custom-erp-beats-off-the-shelf",
+    author: "aanya-desai",
     title: "Why Custom ERP Beats Off-the-Shelf for Growing Teams",
     summary:
       "Most businesses outgrow generic ERP within two years. Here is why a purpose-built system pays for itself faster than a subscription you cannot change.",
@@ -71,6 +81,7 @@ If you are evaluating a replacement for disconnected retail or operations tools,
   },
   {
     slug: "vapt-checklist-before-you-launch",
+    author: "ishaan-verma",
     title: "Website & API VAPT Checklist: What to Prepare Before Testing",
     summary:
       "A security assessment is only as good as its scope. Here is what to have ready before a penetration tester touches your production environment.",
@@ -113,6 +124,7 @@ For a detailed preparation checklist, see our [Website & API VAPT checklist](/gu
   },
   {
     slug: "ai-assistants-that-cite-sources",
+    author: "neha-rao",
     title: "AI Assistants That Cite Sources: Grounding RAG in Your Data",
     summary:
       "Generic chatbots hallucinate. A RAG assistant grounded in your own documents answers with sources your team can verify. Here is how we build them.",
@@ -151,6 +163,7 @@ If your team answers the same questions from the same documents every week, a kn
   },
   {
     slug: "redesign-without-losing-seo",
+    author: "kabir-sharma",
     title: "Website Redesign Without Losing SEO Rankings",
     summary:
       "A redesign can rebuild your brand or bury your traffic. The difference is a URL map, redirects, and search checks done before launch, not after.",
@@ -183,6 +196,7 @@ Our [Website redesign SEO checklist](/guides/website-redesign-seo-checklist) cov
   },
   {
     slug: "building-nabz-clinic-os",
+    author: "kabir-sharma",
     title: "Building Nabz: Clinic Software for Practices That Run on Paper",
     summary:
       "How we designed Nabz around a receptionist's actual workflow — four screens, a UHID from the first visit, and billing that reconciles against the cash box.",

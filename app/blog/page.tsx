@@ -8,6 +8,7 @@ import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { blogCategories, getBlogPostsByCategory } from "@/lib/blog";
 import { site } from "@/lib/site";
+import { getAuthor } from "@/lib/authors";
 
 const pageTitle = "Journal";
 const pageDescription =
@@ -89,6 +90,14 @@ export default function BlogPage() {
                   </h3>
                   <p className="mt-3 text-[0.875rem] leading-relaxed text-mist-300">
                     {post.summary}
+                  </p>
+                  {/* The byline on the card means the author is visible in
+                      the listing, not only after a click. */}
+                  <p className="mt-4 text-[0.8125rem] text-mist-400">
+                    By{" "}
+                    <span className="font-semibold text-mist-300">
+                      {getAuthor(post.author)?.name ?? site.name}
+                    </span>
                   </p>
                   <div className="mt-auto flex items-baseline gap-2 pt-4">
                     <span className="text-[0.75rem] font-mono text-mist-400">
