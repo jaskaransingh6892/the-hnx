@@ -84,8 +84,12 @@ export default async function BlogPostPage({
               <time className="font-mono text-[0.75rem] tracking-[0.18em] text-mist-400 uppercase">
                 {post.publishedAt}
               </time>
+              {/* PageHero above already renders post.title as the page h1.
+                  This in-article repeat is a second visual title, so it has to
+                  be an h2 — two h1s on one document leave crawlers guessing
+                  which one is the subject of the page. */}
               <LineReveal
-                as="h1"
+                as="h2"
                 trigger="mount"
                 delay={0.08}
                 className="font-display text-[clamp(2rem,5vw,3.25rem)] font-bold leading-[1.08] text-mist-100"
@@ -164,7 +168,7 @@ export default async function BlogPostPage({
                     <span className="text-[0.75rem] font-mono text-mist-400 uppercase">
                       {item.category}
                     </span>
-                    <h4 className="font-display text-base font-bold text-mist-100">{item.title}</h4>
+                    <h3 className="font-display text-base font-bold text-mist-100">{item.title}</h3>
                   </div>
                   <ArrowRight className="ml-auto h-3.5 w-3.5 text-mist-400 group-hover:text-hnx-cyan transition-colors" strokeWidth={1.8} />
                 </Link>

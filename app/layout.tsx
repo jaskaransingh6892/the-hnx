@@ -36,6 +36,9 @@ const mono = JetBrains_Mono({
 
 const homeTitle = `Website Development, ERP & Cybersecurity | ${site.name}`;
 
+/** The X handle, read off the social entry so it cannot drift from the profile link. */
+const xHandle = site.socials.find((social) => "handle" in social)?.handle;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -60,6 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: homeTitle,
     description: site.description,
+    ...(xHandle ? { site: xHandle, creator: xHandle } : {}),
   },
   robots: {
     index: true,
@@ -104,8 +108,20 @@ const structuredData = {
         height: 512,
       },
       image: `${site.url}/brand/icon-512.png`,
-      address: { "@type": "PostalAddress", addressCountry: "IN" },
-      areaServed: "Worldwide",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: site.address.locality,
+        addressRegion: site.address.region,
+        addressCountry: site.address.country,
+      },
+      // Worldwide stays first: it is how the business actually operates. The
+      // city and state are added so local queries can resolve to this entity
+      // too, without pretending the service area is limited to them.
+      areaServed: [
+        "Worldwide",
+        { "@type": "City", name: site.address.locality },
+        { "@type": "State", name: site.address.region },
+      ],
       knowsAbout: [
         "Custom software development",
         "Artificial intelligence",

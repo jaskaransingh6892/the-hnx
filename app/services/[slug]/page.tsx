@@ -121,7 +121,14 @@ export default async function ServiceDetailPage({
       // describing a second one here — two partial Organization nodes for the
       // same company split the entity signal instead of reinforcing it.
       provider: { "@id": `${site.url}/#organization` },
-      areaServed: "Worldwide",
+      // Mirrors the Organization service area: global first, with the home
+      // city and state named so a "<service> in SAS Nagar" query can match
+      // this page instead of only the generic worldwide statement.
+      areaServed: [
+        "Worldwide",
+        { "@type": "City", name: site.address.locality },
+        { "@type": "State", name: site.address.region },
+      ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: `${service.title} capabilities`,

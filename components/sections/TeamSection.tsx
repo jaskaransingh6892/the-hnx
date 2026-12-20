@@ -31,9 +31,9 @@ export function TeamSection() {
                       <member.icon className="h-5 w-5 text-mist-400 group-hover:text-hnx-cyan transition-colors" />
                     </div>
                     <div>
-                      <h4 className="font-display text-base font-bold text-mist-100">
+                      <h3 className="font-display text-base font-bold text-mist-100">
                         {member.name}
-                      </h4>
+                      </h3>
                       <p className="text-[0.8125rem] text-mist-400">{member.role}</p>
                     </div>
                   </div>

@@ -43,7 +43,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer navigation" className="flex flex-col gap-4">
-            <h3 className="eyebrow text-mist-400">Navigate</h3>
+            <h2 className="eyebrow text-mist-400">Navigate</h2>
             <ul className="flex flex-col gap-2.5">
               {nav.map((item) => (
                 <li key={item.href}>
@@ -75,7 +75,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Services" className="flex flex-col gap-4">
-            <h3 className="eyebrow text-mist-400">Services</h3>
+            <h2 className="eyebrow text-mist-400">Services</h2>
             <ul className="flex flex-col gap-2.5">
               {services.map((service) => (
                 <li key={service.slug}>
@@ -91,7 +91,7 @@ export function Footer() {
           </nav>
 
           <div className="flex flex-col gap-4">
-            <h3 className="eyebrow text-mist-400">Get in touch</h3>
+            <h2 className="eyebrow text-mist-400">Get in touch</h2>
             <ul className="flex flex-col gap-3.5 text-[0.8125rem] text-mist-300">
               <li>
                 <a

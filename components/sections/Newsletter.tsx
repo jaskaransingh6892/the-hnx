@@ -36,9 +36,9 @@ export function NewsletterSection() {
           <Reveal className="relative isolate overflow-hidden rounded-[2rem] border border-indigo-100 bg-[linear-gradient(140deg,#eaf5ff_0%,#e9ecff_55%,#f4eaff_100%)] px-6 py-16 shadow-[0_28px_80px_-50px_rgba(76,95,186,0.42)] sm:px-12 sm:py-20">
             <div className="flex flex-col items-center gap-4 text-center">
               <span className="text-hnx-blue font-semibold">Subscribed</span>
-              <h3 className="font-display text-2xl font-bold text-mist-100">
+              <h2 className="font-display text-2xl font-bold text-mist-100">
                 You are on the list
-              </h3>
+              </h2>
               <p className="text-mist-300">
                 We will share engineering notes, product updates, and occasional
                 guides — no spam.

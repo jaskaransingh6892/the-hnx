@@ -114,8 +114,15 @@ export default function ServicesPage() {
         </div>
       </PageHero>
 
-      <section className="relative py-8 sm:py-12">
+      <section aria-labelledby="services-overview" className="relative py-8 sm:py-12">
         <div className="shell">
+          {/* The card grid is deliberately unlabelled in the visual design, but
+              without a heading its h3 card titles followed the page h1 with no
+              h2 between them. A screen-reader-only h2 restores the hierarchy
+              and names the region, changing nothing on screen. */}
+          <h2 id="services-overview" className="sr-only">
+            All services at a glance
+          </h2>
           <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service, index) => (
               <StaggerItem key={service.slug} className="h-full">

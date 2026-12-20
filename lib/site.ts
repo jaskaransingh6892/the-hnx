@@ -37,6 +37,18 @@ export const site = {
     return this.phone.replace(/\D/g, "");
   },
   location: "Remote-first — delivering to teams worldwide",
+  /**
+   * Where the team actually operates from. Only the locality and region are
+   * recorded: these are the parts we can state with confidence, and schema.org
+   * accepts a PostalAddress without a street line. A street address and geo
+   * coordinates would have to match the Google Business Profile exactly to
+   * help rather than hurt, so they stay out until they can be verified.
+   */
+  address: {
+    locality: "SAS Nagar",
+    region: "Punjab",
+    country: "IN",
+  },
   hours: "Mon – Fri · 09:00 – 19:00",
   /** GA4 measurement ID for the Google tag; override per environment with NEXT_PUBLIC_GA_ID. */
   gaId: process.env.NEXT_PUBLIC_GA_ID || "G-563R65KGMV",
@@ -53,7 +65,7 @@ export const site = {
     "A2OLyaGhacAh2P_6UpYgk5fmKUjc7tzfRJPBMnY7vFk",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/the-hnx-278582434/" },
-    { label: "X", href: "https://x.com/the__hnx" },
+    { label: "X", href: "https://x.com/the__hnx", handle: "@the__hnx" },
     { label: "Instagram", href: "https://www.instagram.com/the__hnx/" },
   ],
 } as const;

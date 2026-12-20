@@ -30,7 +30,7 @@ export function TrustIntro() {
       <div className="shell relative grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-20">
         <div className="flex flex-col gap-6">
           <LineReveal
-            as="p"
+            as="h2"
             className="font-display text-[clamp(1.6rem,3.6vw,2.6rem)] font-semibold leading-[1.16] text-mist-100"
           >
             The HNX is where ideas evolve into{" "}
