@@ -29,6 +29,10 @@ const wwwHost = canonicalHost.startsWith("www.")
  */
 const legacyUrlMap: { from: string; to: string }[] = [
   // { from: "/services/old-slug", to: "/services/new-slug" },
+  // ConcreteIQ was withdrawn from the product catalogue in Dec 2026. Its case
+  // study URL was published, so it is folded into the products index rather
+  // than left to 404.
+  { from: "/products/concreteiq", to: "/products" },
 ];
 
 const nextConfig: NextConfig = {

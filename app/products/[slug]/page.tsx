@@ -30,7 +30,6 @@ function find(slug: string) {
 const relevantServiceSlugs: Record<string, string[]> = {
   nabz: ["custom-software", "erp-business-systems"],
   myinventory: ["erp-business-systems", "web-development"],
-  concreteiq: ["custom-software", "erp-business-systems"],
   educationcloud: ["custom-software", "web-development"],
 };
 
