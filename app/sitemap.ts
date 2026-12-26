@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { products, services } from "@/lib/content";
 import { caseStudies } from "@/lib/case-studies";
 import { guides } from "@/lib/guides";
+import { blogPosts } from "@/lib/blog";
 import { nav, site } from "@/lib/site";
 
 const url = (path: string) => `${site.url}${path === "/" ? "" : path}`;
@@ -55,6 +56,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  /* The journal and its posts were the one indexable branch missing here, so
+     they were left to be found by internal links alone. Each post carries its
+     own publish date, which is a truer lastmod than the shared stamps above;
+     the index is stamped with the newest post, since adding one is what
+     changes that listing. */
+  const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: url(`/blog/${post.slug}`),
+    lastModified: new Date(post.publishedAt),
+  }));
+
+  const newestPost = blogPosts
+    .map((post) => new Date(post.publishedAt).getTime())
+    .reduce((latest, time) => Math.max(latest, time), 0);
+
+  const blogIndex: MetadataRoute.Sitemap = [
+    {
+      url: url("/blog"),
+      lastModified: newestPost ? new Date(newestPost) : RECENT_CONTENT_UPDATE,
+    },
+  ];
+
   return [
     ...pages,
     ...teamPage,
@@ -62,5 +84,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...productPages,
     ...guideIndex,
     ...guidePages,
+    ...blogIndex,
+    ...blogPages,
   ];
 }
