@@ -158,18 +158,25 @@ badges use brand SVGs from Simple Icons where available.
 inline field errors, and has distinct submitting / success / error states. A
 hidden honeypot field catches bots.
 
-`app/api/contact/route.ts` re-validates everything server-side and sends valid
-enquiries to a configured HTTPS webhook. Set `CONTACT_WEBHOOK_URL` to an email
-provider workflow or CRM endpoint that accepts a JSON `POST` and returns a 2xx
-response only after storing or delivering the enquiry. If the endpoint expects
-Bearer authentication, set `CONTACT_WEBHOOK_TOKEN` as well. Both variables are
-server-side secrets; do not use the `NEXT_PUBLIC_` prefix. Test with a real
-enquiry after deployment and verify it reaches the destination.
+`app/api/contact/route.ts` re-validates everything server-side and emails valid
+enquiries through [Resend](https://resend.com). Set `RESEND_API_KEY` to an API
+key from an account where **the sending domain is verified** — Resend rejects an
+unverified sender at send time, not at deploy time, so the symptom is a failed
+submission rather than a failed build.
 
-If the webhook is missing or rejects a request, the form keeps the visitor's
-answers, shows an error, and offers a pre-filled email draft to
-`projects@thehnx.com`. It no longer reports success for an undelivered enquiry
-or logs the visitor's personal details.
+Delivery defaults to `site.email` and sends from `website@thehnx.com`. Override
+either with `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` if enquiries should land
+somewhere else. All three are server-side secrets; do not use the
+`NEXT_PUBLIC_` prefix. Send a real enquiry after deployment and confirm it
+arrives.
+
+The notification is plain text and sets `Reply-To` to the visitor's address, so
+replying from the inbox reaches them rather than the unattended sender.
+
+If the API key is missing or the send fails, the form keeps the visitor's
+answers, shows an error, and offers a pre-filled email draft to `site.email`. It
+never reports success for an undelivered enquiry, and does not log the
+visitor's personal details.
 
 Product cards deep-link as `/contact?product=<name>`, which pre-fills the
 message. `?type=<project type>` pre-selects the project type. The services page
@@ -203,8 +210,9 @@ environments. Configure contact delivery before accepting enquiries:
 | Key | Value |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | the public canonical origin, e.g. `https://thehnx.com` (no trailing slash) |
-| `CONTACT_WEBHOOK_URL` | HTTPS endpoint that delivers or stores form enquiries |
-| `CONTACT_WEBHOOK_TOKEN` | optional Bearer token required by that endpoint |
+| `RESEND_API_KEY` | Resend API key, from an account with the sending domain verified |
+| `CONTACT_TO_EMAIL` | optional; where enquiries land (defaults to `site.email`) |
+| `CONTACT_FROM_EMAIL` | optional; envelope sender (defaults to `website@thehnx.com`) |
 
 Canonical tags, `og:url`, the social card URL, `sitemap.xml`, and
 `robots.txt` all derive from it. Without it they fall back to

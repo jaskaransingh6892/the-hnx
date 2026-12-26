@@ -27,7 +27,14 @@ export const site = {
   shortDescription:
     "Websites, ERP, AI, VAPT, and custom software for teams worldwide.",
   email: "info@thehnx.com",
-  salesEmail: "projects@thehnx.com",
+  /**
+   * Kept as a separate field because callers distinguish a general contact
+   * address from the one enquiry drafts are addressed to. Both currently
+   * point at the same inbox: enquiries are answered from one place, and a
+   * second address printed on the site would only be one more mailbox to
+   * forget to read.
+   */
+  salesEmail: "info@thehnx.com",
   phone: "+91 78890 02108",
   /**
    * The wa.me form of `phone`, digits only. Derived rather than typed twice so
