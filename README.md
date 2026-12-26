@@ -158,25 +158,36 @@ badges use brand SVGs from Simple Icons where available.
 inline field errors, and has distinct submitting / success / error states. A
 hidden honeypot field catches bots.
 
-`app/api/contact/route.ts` re-validates everything server-side and emails valid
-enquiries through [Resend](https://resend.com). Set `RESEND_API_KEY` to an API
-key from an account where **the sending domain is verified** — Resend rejects an
-unverified sender at send time, not at deploy time, so the symptom is a failed
-submission rather than a failed build.
+`app/api/contact/route.ts` re-validates everything server-side, then delivers
+the enquiry by whichever of two routes is configured. **Configure exactly one.**
 
-Delivery defaults to `site.email` and sends from `website@thehnx.com`. Override
-either with `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` if enquiries should land
-somewhere else. All three are server-side secrets; do not use the
-`NEXT_PUBLIC_` prefix. Send a real enquiry after deployment and confirm it
-arrives.
+**A hosted form service** — Formspree, Zapier, Make, n8n. Set
+`CONTACT_WEBHOOK_URL` to the endpoint (for Formspree, `https://formspree.io/f/<id>`
+with the form's own address set to `info@thehnx.com`). The service owns delivery,
+so this needs no DNS work and is the quickest route to a working form; the trade
+is that enquiries pass through a third party and free tiers cap monthly
+submissions. Add `CONTACT_WEBHOOK_TOKEN` if the endpoint wants Bearer auth. The
+endpoint must be HTTPS — the route refuses to post personal details in the clear.
 
-The notification is plain text and sets `Reply-To` to the visitor's address, so
-replying from the inbox reaches them rather than the unattended sender.
+**[Resend](https://resend.com)** — set `RESEND_API_KEY` instead, from an account
+where **the sending domain is verified**. Better deliverability and nothing in
+the path but us, at the cost of adding DNS records. Resend rejects an unverified
+sender at send time, not at deploy time, so that mistake shows up as a failed
+submission rather than a failed build. Delivery defaults to `site.email` and
+sends from `website@thehnx.com`; override with `CONTACT_TO_EMAIL` /
+`CONTACT_FROM_EMAIL`.
 
-If the API key is missing or the send fails, the form keeps the visitor's
-answers, shows an error, and offers a pre-filled email draft to `site.email`. It
-never reports success for an undelivered enquiry, and does not log the
-visitor's personal details.
+`CONTACT_WEBHOOK_URL` wins if both are set. All of these are server-side
+secrets; do not use the `NEXT_PUBLIC_` prefix. Send a real enquiry after
+deployment and confirm it arrives.
+
+Either route sets the reply-to address to the visitor, so replying from the
+inbox reaches them rather than an unattended sender.
+
+If neither variable is set, or the configured route fails, the form keeps the
+visitor's answers, shows an error, and offers a pre-filled email draft to
+`site.email`. It never reports success for an undelivered enquiry, and does not
+log the visitor's personal details.
 
 Product cards deep-link as `/contact?product=<name>`, which pre-fills the
 message. `?type=<project type>` pre-selects the project type. The services page
@@ -210,9 +221,11 @@ environments. Configure contact delivery before accepting enquiries:
 | Key | Value |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | the public canonical origin, e.g. `https://thehnx.com` (no trailing slash) |
+| `CONTACT_WEBHOOK_URL` | HTTPS endpoint of a hosted form service, e.g. Formspree — *or* use `RESEND_API_KEY` below |
+| `CONTACT_WEBHOOK_TOKEN` | optional Bearer token, if that endpoint requires one |
 | `RESEND_API_KEY` | Resend API key, from an account with the sending domain verified |
-| `CONTACT_TO_EMAIL` | optional; where enquiries land (defaults to `site.email`) |
-| `CONTACT_FROM_EMAIL` | optional; envelope sender (defaults to `website@thehnx.com`) |
+| `CONTACT_TO_EMAIL` | optional, Resend path only; where enquiries land (defaults to `site.email`) |
+| `CONTACT_FROM_EMAIL` | optional, Resend path only; envelope sender (defaults to `website@thehnx.com`) |
 
 Canonical tags, `og:url`, the social card URL, `sitemap.xml`, and
 `robots.txt` all derive from it. Without it they fall back to
