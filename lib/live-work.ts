@@ -48,6 +48,7 @@ export type WorkTile =
 
 const NABZ = "https://nabz.co.in/";
 const MYINVENTORY = "https://my-inventory-ashen.vercel.app/";
+const GROWTHAI = "https://hnx-growth-ai.vercel.app";
 
 /** Far lane — drifts left, sits further back. */
 export const workRowFar: WorkTile[] = [
@@ -81,6 +82,16 @@ export const workRowFar: WorkTile[] = [
   },
   {
     kind: "browser",
+    id: "growthai-home",
+    domain: "hnx-growth-ai.vercel.app",
+    href: GROWTHAI,
+    src: "/work/growthai-d1.jpg",
+    alt: "The GrowthAI home page, with the business dashboard showing Growth Score, Google rating, leads and SEO health",
+    product: "GrowthAI",
+    meta: "AI growth marketing",
+  },
+  {
+    kind: "browser",
     id: "myinventory-home",
     domain: "my-inventory-ashen.vercel.app",
     href: MYINVENTORY,
@@ -99,6 +110,15 @@ export const workRowFar: WorkTile[] = [
     meta: "The till",
   },
   {
+    kind: "phone",
+    id: "growthai-phone-hero",
+    href: GROWTHAI,
+    src: "/work/growthai-m1.jpg",
+    alt: "GrowthAI on a phone: the home screen with the free trial and the walkthrough",
+    product: "GrowthAI",
+    meta: "Home screen",
+  },
+  {
     kind: "browser",
     id: "nabz-inside",
     domain: "nabz.co.in",
@@ -107,6 +127,15 @@ export const workRowFar: WorkTile[] = [
     alt: "Nabz: the dashboard and prescription screens shown side by side",
     product: "Nabz",
     meta: "Inside the product",
+  },
+  {
+    kind: "fact",
+    id: "fact-connections",
+    href: GROWTHAI,
+    value: "6 accounts connected",
+    label: "GrowthAI",
+    note: "Business Profile, Analytics, Search Console, Facebook, Instagram, LinkedIn.",
+    accent: "from-violet-400 to-fuchsia-600",
   },
 ];
 
@@ -132,6 +161,16 @@ export const workRowNear: WorkTile[] = [
     meta: "Reports & stock alerts",
   },
   {
+    kind: "browser",
+    id: "growthai-features",
+    domain: "hnx-growth-ai.vercel.app",
+    href: GROWTHAI,
+    src: "/work/growthai-d2.jpg",
+    alt: "GrowthAI: the six tools it covers, from the AI business manager to SEO, reviews, social and analytics",
+    product: "GrowthAI",
+    meta: "What it covers",
+  },
+  {
     kind: "fact",
     id: "fact-modules",
     href: MYINVENTORY,
@@ -139,6 +178,15 @@ export const workRowNear: WorkTile[] = [
     label: "MyInventory",
     note: "Till, returns, delivery van and storefront, under one login.",
     accent: "from-orange-400 to-rose-600",
+  },
+  {
+    kind: "phone",
+    id: "growthai-phone-chat",
+    href: GROWTHAI,
+    src: "/work/growthai-m2.jpg",
+    alt: "GrowthAI on a phone: the AI business manager answering a question about the month with real figures",
+    product: "GrowthAI",
+    meta: "Ask the AI manager",
   },
   {
     kind: "phone",
@@ -158,6 +206,16 @@ export const workRowNear: WorkTile[] = [
     alt: "Nabz: the four everyday problems a small clinic loses money on",
     product: "Nabz",
     meta: "What doctors tell us",
+  },
+  {
+    kind: "browser",
+    id: "growthai-chat",
+    domain: "hnx-growth-ai.vercel.app",
+    href: GROWTHAI,
+    src: "/work/growthai-d3.jpg",
+    alt: "GrowthAI: asking how the business performed this month and getting traffic, leads, followers and rating back",
+    product: "GrowthAI",
+    meta: "Answers from real data",
   },
   {
     kind: "fact",

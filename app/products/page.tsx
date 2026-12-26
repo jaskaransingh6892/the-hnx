@@ -11,7 +11,7 @@ import { LineReveal } from "@/components/motion/LineReveal";
 
 const pageTitle = "Software Products & Case Studies";
 const pageDescription =
-  "Nabz for clinics, MyInventory for retail, and EducationCloud for schools — read how The HNX built each system.";
+  "Nabz for clinics, MyInventory for retail, GrowthAI for marketing, and EducationCloud for schools — read how The HNX built each system.";
 
 export const metadata: Metadata = {
   title: pageTitle,

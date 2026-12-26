@@ -26,6 +26,7 @@ import {
   Stethoscope,
   Store,
   Smartphone,
+  TrendingUp,
   Sparkles,
 } from "lucide-react";
 
@@ -243,6 +244,24 @@ export const products: Product[] = [
     icon: Store,
     accent: "from-orange-400 to-rose-600",
     highlights: ["GST-ready billing", "Barcode at the till", "Multi-store stock", "Online storefront"],
+  },
+  {
+    slug: "growthai",
+    name: "GrowthAI",
+    category: "AI Growth Marketing",
+    status: "Live",
+    href: "https://hnx-growth-ai.vercel.app",
+    summary: "An AI growth team that works the account daily.",
+    description:
+      "Site audits, keyword tracking, Google Business Profile reviews and social posts run from one dashboard — an AI manager answers questions about the business from its own connected data, then carries out the task it just recommended.",
+    icon: TrendingUp,
+    accent: "from-violet-400 to-fuchsia-600",
+    highlights: [
+      "AI manager you can ask anything",
+      "Site audits and keyword tracking",
+      "Google Business Profile and review replies",
+      "Posts generated and scheduled across channels",
+    ],
   },
   {
     slug: "educationcloud",

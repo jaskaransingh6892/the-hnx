@@ -31,7 +31,7 @@ const relatedProductSlugs: Record<string, string[]> = {
   "web-development": ["myinventory", "educationcloud"],
   "erp-business-systems": ["myinventory", "educationcloud", "nabz"],
   "custom-software": ["nabz", "myinventory"],
-  "ai-automation": ["educationcloud"],
+  "ai-automation": ["growthai", "educationcloud"],
   "cloud-api": ["educationcloud"],
   "ui-ux-design": ["nabz", "myinventory"],
 };

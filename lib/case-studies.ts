@@ -225,6 +225,135 @@ export const caseStudies: Record<string, CaseStudy> = {
     results: [],
   },
 
+  growthai: {
+    metaTitle: "GrowthAI — AI Marketing and SEO Automation",
+    metaDescription:
+      "How we built GrowthAI: an AI manager that audits a site, tracks keywords, replies to Google reviews and schedules social posts for local businesses.",
+    h1: "GrowthAI",
+    standfirst:
+      "The marketing work a local business never gets around to — audits, keywords, reviews, posts — run daily by an AI manager you can question in plain English.",
+    problem: [
+      "A small business does not lose to its competitors on quality. It loses on upkeep. The Google Business Profile goes unanswered for three weeks, the keywords nobody tracks slide down a page, the social account posts twice in a good month, and none of it is anyone's actual job.",
+      "The usual fix is an agency retainer, and the usual complaint about that retainer is that the work is invisible. A report lands at the end of the month describing activity that cannot be checked, and the owner learns nothing about their own business that they could act on tomorrow.",
+      "GrowthAI was built for the gap in between: the tools and the data in one place, the routine work automated, and an assistant that answers from the connected accounts rather than from a template — so the owner can ask what is happening and get a figure, not a summary.",
+    ],
+    decisions: [
+      {
+        title: "The assistant answers from connected data, not from guesswork",
+        body: "The AI manager is wired to the accounts the business already has — Google Business Profile, Analytics, Search Console, Facebook, Instagram, LinkedIn. Asking how the month went returns traffic, leads, followers and rating from those sources, which is the difference between an assistant and a chatbot.",
+      },
+      {
+        title: "Recommendation and execution live in the same conversation",
+        body: "Advice that ends at advice is another thing to do later. When the assistant suggests replying to three pending reviews or publishing two posts against the top keywords, it can draft and carry out that work from the same thread.",
+      },
+      {
+        title: "Automation runs on a permission, not on trust",
+        body: "Configuring the agent is its own onboarding step: goals, audience, content preferences, and what the AI is allowed to do unattended. Publishing without approval is a setting a business turns on deliberately, not a default it discovers after the fact.",
+      },
+      {
+        title: "Connections are OAuth, one click, revocable",
+        body: "Every integration is an authorisation the business grants and can withdraw from the provider's own settings. No account passwords are handed over, which is the only version of this a careful owner should agree to.",
+      },
+      {
+        title: "Approval is the default, autopilot is the choice",
+        body: "Everything the AI writes waits for a human yes before it is published. Autopilot exists for businesses that want it, as a mode they switch on — because the first time software posts to a company's own Instagram unasked is the last time that company trusts it.",
+      },
+      {
+        title: "One tenant cannot see another",
+        body: "Each business is isolated at the tenant level, with encrypted credentials, stored API tokens kept out of reach, JWT sessions and role-based access. An agency running fifty businesses on one login is a data-separation problem before it is a feature.",
+      },
+      {
+        title: "A score that can be explained",
+        body: "The Growth Score out of 100 is assembled from things the owner can go and change — profile completeness, reviews and rating, SEO health, keywords tracked, content activity, automation in use, and whether the business details match across platforms. A number nobody can account for is a number nobody acts on.",
+      },
+      {
+        title: "Priced per business, so an agency can run many",
+        body: "Plans scale on the three things that actually consume capacity — businesses managed, keywords tracked, AI credits — from a single shop on the starter plan to fifty under one agency login, with every integration included at each tier rather than withheld as an upsell.",
+      },
+    ],
+    built: [
+      {
+        area: "AI business manager",
+        items: [
+          "Conversational assistant scoped to one business and its connected accounts",
+          "Performance answers with the period-on-period change beside each figure",
+          "Growth Score and SEO Health on the dashboard, with the recommendation that moves them",
+          "Tasks executed from the conversation rather than handed back as a to-do list",
+        ],
+      },
+      {
+        area: "Search",
+        items: [
+          "Automated website audits with actionable findings",
+          "Keyword tracking with position history",
+          "Competitor analysis against the same keyword set",
+          "Search Console and Analytics read directly, not re-keyed",
+        ],
+      },
+      {
+        area: "Local presence",
+        items: [
+          "Google Business Profile connected and optimised",
+          "Reviews surfaced with AI-drafted replies for approval",
+          "Impressions and local visibility tracked over time",
+        ],
+      },
+      {
+        area: "Content and social",
+        items: [
+          "Posts, captions and hashtags generated per channel",
+          "Content calendar with scheduled publishing",
+          "Facebook, Instagram and LinkedIn from one queue",
+        ],
+      },
+      {
+        area: "Reporting and automation",
+        items: [
+          "Website traffic, leads, social engagement and revenue in one view",
+          "Monthly AI-written growth report",
+          "Autopilot for content, SEO monitoring, lead follow-ups and daily tasks",
+          "Five-step onboarding: business, connections, agent configuration, automation, monitoring",
+          "The whole account can be set up by talking to the assistant, for owners who would rather not fill forms",
+          "Fourteen-day trial with full access and no card, then plans from ₹999 a month",
+        ],
+      },
+      {
+        area: "Access and isolation",
+        items: [
+          "Tenant-level separation between businesses on the same account",
+          "JWT sessions with role-based access",
+          "Encrypted credentials and stored integration tokens",
+          "Connections revocable from the provider at any time",
+        ],
+      },
+    ],
+    stack: ["Next.js", "Vercel", "OAuth app connections", "LLM content generation", "Scheduled automation"],
+    screenshots: [
+      {
+        src: "/products/growthai/onboarding.jpg",
+        width: 1280,
+        height: 1010,
+        alt: "GrowthAI onboarding: five numbered steps from adding the business to monitoring performance",
+        caption: "Setup is five steps — business details, account connections, agent configuration, automation, then monitoring. The AI analyses the site and the competitors at step one.",
+      },
+      {
+        src: "/products/growthai/before-after.jpg",
+        width: 1280,
+        height: 800,
+        alt: "GrowthAI: the manual marketing routine on the left against the automated one on the right",
+        caption: "The product's own framing of what it replaces: manual posting, untracked keywords and unanswered reviews on one side, scheduled content and monitored rankings on the other.",
+      },
+      {
+        src: "/products/growthai/pricing.jpg",
+        width: 1280,
+        height: 800,
+        alt: "GrowthAI pricing: free trial, Starter, Growth, Business Pro and Agency tiers with their limits",
+        caption: "Five tiers scaling on businesses, keywords and AI credits — every integration and the assistant included at each one, so nothing useful is held back for the top plan.",
+      },
+    ],
+    results: [],
+  },
+
   educationcloud: {
     metaTitle: "EducationCloud — School Management Software",
     metaDescription:
