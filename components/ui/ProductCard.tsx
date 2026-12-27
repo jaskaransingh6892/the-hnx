@@ -13,6 +13,12 @@ export function ProductCard({ product }: { product: Product }) {
   const isLive = product.status === "Live";
   const hasCaseStudy = Boolean(caseStudies[product.slug]);
 
+  /* A product either has a written case study or its own product page. The
+     explicit `detailHref` wins, so a product documented in its own right does
+     not need a case study invented for it to be linkable. */
+  const detailHref = product.detailHref ?? (hasCaseStudy ? `/products/${product.slug}` : null);
+  const detailLabel = product.detailLabel ?? "Read the build story";
+
   return (
     <SpotlightCard
       as="article"
@@ -67,13 +73,13 @@ export function ProductCard({ product }: { product: Product }) {
           </WipeList>
 
           <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-7">
-            {hasCaseStudy ? (
+            {detailHref ? (
               <Link
-                href={`/products/${product.slug}`}
-                data-cursor="Build story"
+                href={detailHref}
+                data-cursor={hasCaseStudy ? "Build story" : "Product"}
                 className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-hnx-blue transition-colors hover:text-hnx-cyan"
               >
-                Read the build story
+                {detailLabel}
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
               </Link>
             ) : null}

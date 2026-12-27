@@ -28,6 +28,7 @@ import {
   Smartphone,
   TrendingUp,
   Sparkles,
+  UtensilsCrossed,
 } from "lucide-react";
 
 /* ------------------------------------------------------------------
@@ -216,9 +217,41 @@ export type Product = {
   icon: LucideIcon;
   accent: string;
   highlights: string[];
+  /**
+   * Where the card's detail link points, for a product whose page is not a
+   * case study. Case studies are found through `caseStudies[slug]`; this is
+   * for a product documented in its own right instead — DineNex has no
+   * customer story to tell yet, but it does have a product page.
+   */
+  detailHref?: string;
+  /** Link text for `detailHref`. Defaults to the case-study wording. */
+  detailLabel?: string;
 };
 
 export const products: Product[] = [
+  {
+    slug: "dinenex",
+    name: "DineNex",
+    category: "Restaurant Management",
+    // Shipping in phases: the foundation, multi-branch management, menu and
+    // recipes, staff access control and billing run today; POS, kitchen,
+    // inventory, accounting and AI are still being built. "In Development"
+    // is the honest badge until the point of sale lands.
+    status: "In Development",
+    summary: "One platform from the till to the trial balance.",
+    description:
+      "An AI-powered, multi-tenant restaurant platform that runs the counter, the kitchen, the store room and the books together — so a dish sold at the counter moves stock, costs a recipe and posts to the ledger without being re-typed.",
+    icon: UtensilsCrossed,
+    accent: "from-amber-400 to-rose-600",
+    highlights: [
+      "Multi-branch, multi-brand",
+      "Recipe-linked stock",
+      "Offline-capable POS",
+      "AI that shows its figures",
+    ],
+    detailHref: "/products/dinenex",
+    detailLabel: "Explore DineNex",
+  },
   {
     slug: "nabz",
     name: "Nabz",

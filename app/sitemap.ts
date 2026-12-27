@@ -27,11 +27,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: RECENT_CONTENT_UPDATE,
   }));
 
-  // Only products with a written case study have a page to point at.
+  /* A product is listed when it has somewhere to point: a written case study
+     under /products/<slug>, or its own product page named by `detailHref`.
+     DineNex is the second kind — a product documented in its own right rather
+     than through a customer story it does not have yet. */
   const productPages: MetadataRoute.Sitemap = products
-    .filter((product) => caseStudies[product.slug])
+    .filter((product) => product.detailHref || caseStudies[product.slug])
     .map((product) => ({
-      url: url(`/products/${product.slug}`),
+      url: url(product.detailHref ?? `/products/${product.slug}`),
       lastModified: RECENT_CONTENT_UPDATE,
     }));
 
