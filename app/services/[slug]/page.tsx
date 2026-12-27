@@ -9,8 +9,8 @@ import { CTASection } from "@/components/sections/CTASection";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { products, services } from "@/lib/content";
-import { caseStudies } from "@/lib/case-studies";
+import { products, services, type Product } from "@/lib/content";
+import { productDetailHref, productDetailLabel } from "@/lib/product-links";
 import { guides } from "@/lib/guides";
 import { servicePages } from "@/lib/service-pages";
 import { site } from "@/lib/site";
@@ -30,7 +30,7 @@ function find(slug: string) {
 const relatedProductSlugs: Record<string, string[]> = {
   "web-development": ["myinventory", "educationcloud"],
   "erp-business-systems": ["myinventory", "educationcloud", "nabz"],
-  "custom-software": ["nabz", "myinventory"],
+  "custom-software": ["nabz", "myinventory", "dinenex"],
   "ai-automation": ["growthai", "educationcloud"],
   "cloud-api": ["educationcloud"],
   "ui-ux-design": ["nabz", "myinventory"],
@@ -99,9 +99,10 @@ export default async function ServiceDetailPage({
         .map((pairedSlug) => services.find((item) => item.slug === pairedSlug))
         .filter((item): item is (typeof services)[number] => Boolean(item))
     : services.filter((item) => item.slug !== slug).slice(0, 3);
-  const relatedProducts = products.filter(
-    (product) => relatedProductSlugs[slug]?.includes(product.slug) && caseStudies[product.slug],
-  );
+  const relatedProducts = products
+    .filter((product) => relatedProductSlugs[slug]?.includes(product.slug))
+    .map((product) => ({ product, href: productDetailHref(product) }))
+    .filter((entry): entry is { product: Product; href: string } => Boolean(entry.href));
   const relatedGuide = guides.find((guide) => guide.serviceHref === `/services/${slug}`);
   const contactHref = contactTypes[slug]
     ? `/contact?type=${encodeURIComponent(contactTypes[slug])}`
@@ -319,16 +320,16 @@ export default async function ServiceDetailPage({
               description="Explore the product decisions behind work in this service area."
             />
             <Stagger className="grid gap-5 md:grid-cols-3">
-              {relatedProducts.map((product) => (
+              {relatedProducts.map(({ product, href }) => (
                 <StaggerItem key={product.slug}>
                   <Link
-                    href={`/products/${product.slug}`}
+                    href={href}
                     className="glass edge-glow group flex h-full flex-col gap-2.5 rounded-2xl p-6"
                   >
                     <h3 className="font-display text-base font-bold text-mist-100">{product.name}</h3>
                     <p className="text-[0.8125rem] leading-relaxed text-mist-300">{product.summary}</p>
                     <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-[0.8125rem] font-medium text-hnx-cyan">
-                      Read the case study
+                      {productDetailLabel(product)}
                       <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
                     </span>
                   </Link>

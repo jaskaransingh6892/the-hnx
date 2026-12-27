@@ -5,7 +5,7 @@ import { ProductGallery } from "@/components/sections/ProductGallery";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { products } from "@/lib/content";
-import { caseStudies } from "@/lib/case-studies";
+import { productDetailHref } from "@/lib/product-links";
 import { site } from "@/lib/site";
 import { LineReveal } from "@/components/motion/LineReveal";
 
@@ -34,9 +34,14 @@ export const metadata: Metadata = {
   },
 };
 
-// Only the products with a case-study page are listed: an ItemList entry
-// pointing at a URL that does not exist is a broken promise to the crawler.
-const listed = products.filter((product) => caseStudies[product.slug]);
+// Only the products with a page of their own — a case study or a product
+// page — are listed: an ItemList entry pointing at a URL that does not exist
+// is a broken promise to the crawler.
+const listed = products
+  .map((product) => ({ product, href: productDetailHref(product) }))
+  .filter((entry): entry is { product: (typeof products)[number]; href: string } =>
+    Boolean(entry.href),
+  );
 
 const schema = [
   {
@@ -49,11 +54,11 @@ const schema = [
     about: { "@id": `${site.url}/#organization` },
     mainEntity: {
       "@type": "ItemList",
-      itemListElement: listed.map((product, index) => ({
+      itemListElement: listed.map(({ product, href }, index) => ({
         "@type": "ListItem",
         position: index + 1,
         name: product.name,
-        url: `${site.url}/products/${product.slug}`,
+        url: `${site.url}${href}`,
       })),
     },
   },

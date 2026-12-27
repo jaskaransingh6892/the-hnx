@@ -4,7 +4,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { CountUp } from "@/components/motion/CountUp";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { products } from "@/lib/content";
-import { caseStudies } from "@/lib/case-studies";
+import { productDetailHref, productDetailLabel } from "@/lib/product-links";
 
 /**
  * This panel used to hold four counters — projects delivered, industries
@@ -61,47 +61,51 @@ export function TrustIntro() {
             </p>
           </Reveal>
           <Stagger className="flex flex-col gap-4">
-            {products.map((product) => (
-              <StaggerItem key={product.slug}>
-                <article className="glass edge-glow group relative overflow-hidden rounded-2xl p-5 sm:p-6">
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-hnx-blue/16 blur-2xl transition-colors duration-500 group-hover:bg-hnx-cyan/24"
-                  />
-                  <div className="relative flex items-baseline gap-2.5">
-                    <h3 className="font-display text-lg font-bold text-mist-100">{product.name}</h3>
-                    <span className="eyebrow text-mist-400">{product.category}</span>
-                  </div>
-                  <p className="relative mt-2 text-[0.8125rem] leading-relaxed text-mist-300">
-                    {product.summary}
-                  </p>
-                  <div className="relative mt-4 flex flex-wrap items-center gap-4">
-                    {caseStudies[product.slug] ? (
-                      <Link
-                        href={`/products/${product.slug}`}
-                        data-cursor="Read"
-                        className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-mist-200 transition-colors duration-300 hover:text-hnx-cyan"
-                      >
-                        Read the case study
-                        <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
-                      </Link>
-                    ) : null}
-                    {product.href ? (
-                      <a
-                        href={product.href}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        data-cursor="Open"
-                        className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-hnx-cyan transition-colors duration-300 hover:text-hnx-blue"
-                      >
-                        Open it
-                        <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.8} />
-                      </a>
-                    ) : null}
-                  </div>
-                </article>
-              </StaggerItem>
-            ))}
+            {products.map((product) => {
+              const detailHref = productDetailHref(product);
+
+              return (
+                <StaggerItem key={product.slug}>
+                  <article className="glass edge-glow group relative overflow-hidden rounded-2xl p-5 sm:p-6">
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-hnx-blue/16 blur-2xl transition-colors duration-500 group-hover:bg-hnx-cyan/24"
+                    />
+                    <div className="relative flex items-baseline gap-2.5">
+                      <h3 className="font-display text-lg font-bold text-mist-100">{product.name}</h3>
+                      <span className="eyebrow text-mist-400">{product.category}</span>
+                    </div>
+                    <p className="relative mt-2 text-[0.8125rem] leading-relaxed text-mist-300">
+                      {product.summary}
+                    </p>
+                    <div className="relative mt-4 flex flex-wrap items-center gap-4">
+                      {detailHref ? (
+                        <Link
+                          href={detailHref}
+                          data-cursor="Read"
+                          className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-mist-200 transition-colors duration-300 hover:text-hnx-cyan"
+                        >
+                          {productDetailLabel(product)}
+                          <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
+                        </Link>
+                      ) : null}
+                      {product.href ? (
+                        <a
+                          href={product.href}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          data-cursor="Open"
+                          className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-hnx-cyan transition-colors duration-300 hover:text-hnx-blue"
+                        >
+                          Open it
+                          <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.8} />
+                        </a>
+                      ) : null}
+                    </div>
+                  </article>
+                </StaggerItem>
+              );
+            })}
           </Stagger>
 
           <Reveal delay={0.12}>

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { products, services } from "@/lib/content";
-import { caseStudies } from "@/lib/case-studies";
+import { productDetailHref } from "@/lib/product-links";
 import { guides } from "@/lib/guides";
 import { blogPosts } from "@/lib/blog";
 import { nav, site } from "@/lib/site";
@@ -32,9 +32,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
      DineNex is the second kind — a product documented in its own right rather
      than through a customer story it does not have yet. */
   const productPages: MetadataRoute.Sitemap = products
-    .filter((product) => product.detailHref || caseStudies[product.slug])
+    .filter((product) => productDetailHref(product))
     .map((product) => ({
-      url: url(product.detailHref ?? `/products/${product.slug}`),
+      url: url(productDetailHref(product) as string),
       lastModified: RECENT_CONTENT_UPDATE,
     }));
 

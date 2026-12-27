@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check, ExternalLink } from "lucide-react";
 import type { Product } from "@/lib/content";
 import { caseStudies } from "@/lib/case-studies";
+import { productDetailHref, productDetailLabel } from "@/lib/product-links";
 import { cn } from "@/lib/utils";
 import { SpotlightCard } from "./SpotlightCard";
 import { ClipReveal } from "@/components/motion/ClipReveal";
@@ -13,11 +14,8 @@ export function ProductCard({ product }: { product: Product }) {
   const isLive = product.status === "Live";
   const hasCaseStudy = Boolean(caseStudies[product.slug]);
 
-  /* A product either has a written case study or its own product page. The
-     explicit `detailHref` wins, so a product documented in its own right does
-     not need a case study invented for it to be linkable. */
-  const detailHref = product.detailHref ?? (hasCaseStudy ? `/products/${product.slug}` : null);
-  const detailLabel = product.detailLabel ?? "Read the build story";
+  const detailHref = productDetailHref(product);
+  const detailLabel = productDetailLabel(product, "Read the build story");
 
   return (
     <SpotlightCard

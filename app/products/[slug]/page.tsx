@@ -11,8 +11,9 @@ import { ClipReveal } from "@/components/motion/ClipReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { OwnershipSeal } from "@/components/ui/OwnershipSeal";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { products, services } from "@/lib/content";
+import { products, services, type Product } from "@/lib/content";
 import { caseStudies } from "@/lib/case-studies";
+import { productDetailHref, productDetailLabel } from "@/lib/product-links";
 import { site } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -72,7 +73,10 @@ export default async function ProductCaseStudy({
   if (!found) notFound();
 
   const { product, study } = found;
-  const others = products.filter((item) => item.slug !== slug && caseStudies[item.slug]);
+  const others = products
+    .filter((item) => item.slug !== slug)
+    .map((item) => ({ item, href: productDetailHref(item) }))
+    .filter((entry): entry is { item: Product; href: string } => Boolean(entry.href));
   const relatedServices = services.filter((service) =>
     relevantServiceSlugs[slug]?.includes(service.slug),
   );
@@ -362,10 +366,10 @@ export default async function ProductCaseStudy({
           <div className="shell flex flex-col gap-10">
             <SectionHeading eyebrow="Also ours" title="More of our" highlight="products" />
             <div className="mx-auto grid w-full max-w-3xl gap-5">
-              {others.map((item) => (
+              {others.map(({ item, href }) => (
                 <Reveal key={item.slug}>
                   <Link
-                    href={`/products/${item.slug}`}
+                    href={href}
                     className="glass edge-glow group flex flex-col gap-2 rounded-2xl p-6"
                   >
                     <div className="flex items-baseline gap-2.5">
@@ -374,7 +378,7 @@ export default async function ProductCaseStudy({
                     </div>
                     <p className="text-[0.875rem] leading-relaxed text-mist-300">{item.summary}</p>
                     <span className="inline-flex items-center gap-1.5 pt-2 text-[0.8125rem] font-medium text-hnx-cyan">
-                      Read the case study
+                      {productDetailLabel(item)}
                       <ArrowUpRight
                         className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         strokeWidth={1.8}
